@@ -1,0 +1,196 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CheckCircle2 } from "lucide-react";
+import {
+  getCachedServiceBySlug,
+  getCachedServices,
+  getCachedSiteSettings,
+} from "@/services/public-data.service";
+import { buildMetadata } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+} from "@/lib/seo/json-ld";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { TldrBox } from "@/components/seo/TldrBox";
+import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { AuthorBioCard } from "@/components/seo/AuthorBioCard";
+import { QuoteModalButton } from "@/components/public/QuoteModalButton";
+import { formatPrice } from "@/lib/utils";
+
+export async function generateMetadata(
+  props: PageProps<"/services/[slug]">
+): Promise<Metadata> {
+  const { slug } = await props.params;
+  const [settings, service] = await Promise.all([
+    getCachedSiteSettings(),
+    getCachedServiceBySlug(slug),
+  ]);
+  if (!service) {
+    return buildMetadata({ settings, title: "Service Not Found", path: `/services/${slug}` });
+  }
+  return buildMetadata({
+    settings,
+    title: service.title,
+    description: service.summary || service.seo?.tldrSummary,
+    path: `/services/${service.slug}`,
+    seo: service.seo,
+  });
+}
+
+async function ServiceDetailContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [settings, service, allServices] = await Promise.all([
+    getCachedSiteSettings(),
+    getCachedServiceBySlug(slug),
+    getCachedServices(),
+  ]);
+
+  if (!service) {
+    notFound();
+  }
+
+  const related = allServices.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: service.title, path: `/services/${service.slug}` },
+  ];
+  const faqSchema = buildFaqJsonLd(service.seo?.faqs ?? []);
+
+  return (
+    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <JsonLd data={buildServiceJsonLd(settings, service)} />
+      <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
+      {faqSchema && <JsonLd data={faqSchema} />}
+
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+          Agency Service
+        </span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          {service.title}
+        </h1>
+        {service.tagline && (
+          <p className="mt-2 text-lg font-medium text-sky-600 dark:text-sky-400">
+            {service.tagline}
+          </p>
+        )}
+        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          {service.summary}
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-slate-100 py-5 dark:border-slate-800">
+          <div>
+            <span className="block text-xs uppercase text-slate-500">Starting Investment</span>
+            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              {formatPrice(service.price, service.currency)}
+            </span>
+          </div>
+          <QuoteModalButton
+            label="Request Service Quote"
+            inquiryType="service"
+            referenceId={service.slug}
+            referenceTitle={service.title}
+          />
+        </div>
+
+        {service.seo?.tldrSummary && (
+          <div className="mt-6">
+            <TldrBox summary={service.seo.tldrSummary} />
+          </div>
+        )}
+
+        {service.deliverables.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              Key Deliverables
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {service.deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm">
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500"
+                    aria-hidden="true"
+                  />
+                  <span className="text-slate-700 dark:text-slate-200">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {service.processSteps.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              Execution Process
+            </h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {service.processSteps.map((step, idx) => (
+                <div
+                  key={step.title}
+                  className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    Step 0{idx + 1}
+                  </span>
+                  <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                    {step.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <FaqAccordion faqs={service.seo?.faqs ?? []} />
+      <AuthorBioCard settings={settings} />
+
+      {related.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Related Services</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {related.map((item) => (
+              <Link
+                key={item._id}
+                href={`/services/${item.slug}`}
+                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-sky-400 dark:border-slate-800 dark:bg-slate-900"
+              >
+                <h3 className="font-bold text-slate-900 dark:text-white">{item.title}</h3>
+                <p className="mt-2 text-sm font-semibold text-sky-600">
+                  From {formatPrice(item.price, item.currency)}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}
+
+export default function ServiceDetailPage(props: PageProps<"/services/[slug]">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">
+          Loading service details...
+        </div>
+      }
+    >
+      <ServiceDetailContent params={props.params} />
+    </Suspense>
+  );
+}
