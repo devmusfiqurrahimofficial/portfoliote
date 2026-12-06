@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { adminFetch } from "@/lib/api/admin-client";
 import { useToast } from "@/components/admin/ToastProvider";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { RedirectInputSchema, SiteSettingsUpdateSchema } from "@/validators/cms.validator";
 import type { ISiteSettings } from "@/models/SiteSettings";
 import type { IRedirect } from "@/models/Redirect";
@@ -249,15 +250,18 @@ export default function AdminSeoCenterPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
-          <div>
-            <label className="block text-xs font-semibold">Default OG Image</label>
-            <input
-              type="text"
-              value={geo.defaultOgImage}
-              onChange={(e) => setGeo({ defaultOgImage: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
+          <ImageUploadField
+            label="Default OG Image (Knowledge Graph & Fallbacks)"
+            value={geo.defaultOgImage}
+            onChange={(nextUrl) => setGeo({ defaultOgImage: nextUrl })}
+            className="sm:col-span-2 lg:col-span-3"
+          />
+          <ImageUploadField
+            label="Organization Schema Logo"
+            value={geo.logoUrl}
+            onChange={(nextUrl) => setGeo({ logoUrl: nextUrl })}
+            className="sm:col-span-2 lg:col-span-3"
+          />
           <div className="sm:col-span-2 lg:col-span-3">
             <label className="block text-xs font-semibold">Global SEO Meta Description</label>
             <textarea

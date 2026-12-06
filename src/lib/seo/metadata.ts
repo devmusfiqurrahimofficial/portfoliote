@@ -71,10 +71,17 @@ export function buildMetadata({
     verificationOther["msvalidate.01"] = settings.geoSeo.bingSiteVerification;
   }
 
+  const faviconHref = settings.faviconUrl?.trim() || "/favicon.ico";
+
   return {
     metadataBase: new URL(baseUrl),
     title: fullTitle,
     description: resolvedDescription,
+    icons: {
+      icon: [{ url: faviconHref }],
+      shortcut: [{ url: faviconHref }],
+      apple: [{ url: faviconHref }],
+    },
     ...(keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical,

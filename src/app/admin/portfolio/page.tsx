@@ -40,7 +40,7 @@ export default function AdminPortfolioPage() {
         { name: "category", label: "Category", type: "text", required: true, placeholder: "SaaS / E-Commerce / Web App" },
         { name: "clientName", label: "Client Name", type: "text" },
         { name: "liveUrl", label: "Live URL", type: "text" },
-        { name: "thumbnail", label: "Thumbnail URL", type: "text" },
+        { name: "thumbnail", label: "Project Thumbnail Image", type: "image", colSpan2: true },
         { name: "techStack", label: "Tech Stack", type: "comma", colSpan2: true },
         { name: "summary", label: "Project Summary", type: "textarea", colSpan2: true },
         { name: "challenge", label: "Engineering Challenge", type: "textarea", colSpan2: true },

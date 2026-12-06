@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Globe, Plus, Trash2 } from "lucide-react";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import type { SeoMetaData } from "@/types";
 
 interface SeoGeoFormSectionProps {
@@ -201,7 +202,7 @@ export function SeoGeoFormSection({
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
             Secondary Keywords (comma-separated)
@@ -234,18 +235,12 @@ export function SeoGeoFormSection({
             className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
           />
         </div>
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-            Custom OG Image URL
-          </label>
-          <input
-            type="text"
-            value={value.ogImage}
-            onChange={(e) => updateField("ogImage", e.target.value)}
-            placeholder="/opengraph-image or https://..."
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-          />
-        </div>
+        <ImageUploadField
+          label="Custom OG Image (Social Share)"
+          value={value.ogImage}
+          onChange={(nextUrl) => updateField("ogImage", nextUrl)}
+          className="sm:col-span-2"
+        />
       </div>
 
       {/* Dynamic FAQ Builder */}

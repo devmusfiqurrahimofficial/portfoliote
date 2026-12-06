@@ -4,6 +4,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { adminFetch } from "@/lib/api/admin-client";
 import { useToast } from "@/components/admin/ToastProvider";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
+import { ResumeUploadField } from "@/components/admin/ResumeUploadField";
 import { SiteSettingsUpdateSchema } from "@/validators/cms.validator";
 import type { ISiteSettings } from "@/models/SiteSettings";
 
@@ -130,24 +132,33 @@ export default function AdminSettingsPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
-          <div>
-            <label className="block text-xs font-semibold">Founder Avatar URL</label>
-            <input
-              type="text"
-              value={settings.founderAvatar}
-              onChange={(e) => update("founderAvatar", e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold">Logo URL</label>
-            <input
-              type="text"
-              value={settings.logoUrl}
-              onChange={(e) => update("logoUrl", e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
+          <ImageUploadField
+            label="Founder Avatar"
+            value={settings.founderAvatar}
+            onChange={(nextUrl) => update("founderAvatar", nextUrl)}
+          />
+          <ImageUploadField
+            label="Favicon"
+            value={settings.faviconUrl}
+            onChange={(nextUrl) => update("faviconUrl", nextUrl)}
+          />
+          <ImageUploadField
+            label="Brand Logo (Light Mode)"
+            value={settings.logoUrl}
+            onChange={(nextUrl) => update("logoUrl", nextUrl)}
+          />
+          <ImageUploadField
+            label="Brand Logo (Night / Dark Mode)"
+            value={settings.darkLogoUrl ?? ""}
+            onChange={(nextUrl) => update("darkLogoUrl", nextUrl)}
+            previewDark
+          />
+          <ResumeUploadField
+            label="My Resume (PDF / Image for About & Home)"
+            value={settings.resumeUrl ?? ""}
+            onChange={(nextUrl) => update("resumeUrl", nextUrl)}
+            className="sm:col-span-2"
+          />
         </div>
       </section>
 
@@ -228,6 +239,12 @@ export default function AdminSettingsPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
+          <ImageUploadField
+            label="Hero Showcase Image"
+            value={settings.heroImage}
+            onChange={(nextUrl) => update("heroImage", nextUrl)}
+            className="sm:col-span-2"
+          />
         </div>
       </section>
 
@@ -322,9 +339,10 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold">WhatsApp URL</label>
+            <label className="block text-xs font-semibold">WhatsApp Number or URL</label>
             <input
               type="text"
+              placeholder="+8801632911828 or https://wa.me/8801632911828"
               value={settings.whatsapp}
               onChange={(e) => update("whatsapp", e.target.value)}
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"

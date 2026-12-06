@@ -10,6 +10,14 @@ interface ApiEnvelope<T> {
   };
 }
 
+export interface UploadedMediaInfo {
+  id: string;
+  url: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+}
+
 let refreshPromise: Promise<boolean> | null = null;
 
 async function attemptSessionRefresh(): Promise<boolean> {
@@ -35,12 +43,13 @@ export async function adminFetch<T>(
   init: RequestInit = {}
 ): Promise<T> {
   const headers = new Headers(init.headers);
-  if (init.body && !headers.has("Content-Type")) {
+  if (init.body && !(init.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
   let res = await fetch(url, {
     ...init,
+    cache: init.cache ?? "no-store",
     headers,
     credentials: "include",
   });
@@ -50,6 +59,7 @@ export async function adminFetch<T>(
     if (refreshed) {
       res = await fetch(url, {
         ...init,
+        cache: init.cache ?? "no-store",
         headers,
         credentials: "include",
       });
@@ -67,4 +77,27 @@ export async function adminFetch<T>(
   }
 
   return json.data;
+}
+
+/**
+ * Uploads an image or document file via multipart/form-data to `/api/admin/upload`.
+ */
+export async function adminUploadFile(
+  file: File,
+  kind: "image" | "document" = "image"
+): Promise<UploadedMediaInfo> {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("kind", kind);
+  return adminFetch<UploadedMediaInfo>("/api/admin/upload", {
+    method: "POST",
+    body: formData,
+  });
+}
+
+/**
+ * Uploads an image file via multipart/form-data to `/api/admin/upload`.
+ */
+export async function adminUploadImage(file: File): Promise<UploadedMediaInfo> {
+  return adminUploadFile(file, "image");
 }

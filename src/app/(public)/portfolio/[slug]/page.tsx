@@ -75,22 +75,22 @@ async function ProjectDetailContent({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+          <span className="inline-flex rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             {project.category}
           </span>
           {project.clientName && (
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-zinc-500">
               Client: {project.clientName}
             </span>
           )}
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
           {project.title}
         </h1>
-        <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">{project.summary}</p>
+        <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">{project.summary}</p>
 
         {project.thumbnail && (
           <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -111,7 +111,7 @@ async function ProjectDetailContent({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-md dark:bg-indigo-500 dark:hover:bg-indigo-400"
             >
               <span>Visit Live Site</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -206,12 +206,12 @@ async function ProjectDetailContent({
               <Link
                 key={item._id}
                 href={`/portfolio/${item.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-sky-400 dark:border-slate-800 dark:bg-slate-900"
+                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <span className="text-xs font-semibold text-sky-600 dark:text-sky-400">
+                <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                   {item.category}
                 </span>
-                <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{item.title}</h3>
+                <h3 className="mt-1 font-bold text-zinc-900 dark:text-white">{item.title}</h3>
               </Link>
             ))}
           </div>

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { dbConnect } from "@/lib/db/connect";
 import { UserModel } from "@/models";
-import { verifyFirebaseIdToken } from "@/lib/auth/firebase-admin";
+import { verifyFirebaseIdToken, type VerifiedFirebaseUser } from "@/lib/auth/firebase-admin";
 import { attachSessionCookies, issueSessionTokens } from "@/lib/auth/server-session";
 import { checkRateLimit } from "@/lib/api/rate-limit";
 import type { UserRole } from "@/types";
@@ -20,19 +20,53 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  let body: unknown;
   try {
-    const body: unknown = await request.json();
-    const parsed = SessionExchangeSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { success: false, error: { code: "VALIDATION_ERROR", message: "Valid Firebase idToken is required." } },
-        { status: 400 }
-      );
-    }
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, error: { code: "VALIDATION_ERROR", message: "Malformed JSON payload." } },
+      { status: 400 }
+    );
+  }
 
-    const fbUser = await verifyFirebaseIdToken(parsed.data.idToken);
+  const parsed = SessionExchangeSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { success: false, error: { code: "VALIDATION_ERROR", message: "Valid Firebase idToken is required." } },
+      { status: 400 }
+    );
+  }
+
+  let fbUser: VerifiedFirebaseUser;
+  try {
+    fbUser = await verifyFirebaseIdToken(parsed.data.idToken);
+  } catch (error: unknown) {
+    console.error("[auth/session] Firebase token verification failed:", error);
+    return NextResponse.json(
+      { success: false, error: { code: "UNAUTHORIZED", message: "Firebase token verification failed." } },
+      { status: 401 }
+    );
+  }
+
+  try {
     await dbConnect();
+  } catch (error: unknown) {
+    console.error("[auth/session] Database connection failed:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: {
+          code: "DATABASE_UNAVAILABLE",
+          message:
+            "Database connection unavailable. Please verify your MongoDB Atlas IP whitelist and MONGODB_URI.",
+        },
+      },
+      { status: 503 }
+    );
+  }
 
+  try {
     const seedAdminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
     const defaultRole: UserRole =
       seedAdminEmail && fbUser.email === seedAdminEmail ? "admin" : "client";
@@ -99,10 +133,10 @@ export async function POST(request: NextRequest) {
 
     return attachSessionCookies(response, accessToken, refreshToken);
   } catch (error: unknown) {
-    console.error("[auth/session] error:", error);
+    console.error("[auth/session] internal error:", error);
     return NextResponse.json(
-      { success: false, error: { code: "UNAUTHORIZED", message: "Authentication verification failed." } },
-      { status: 401 }
+      { success: false, error: { code: "INTERNAL_ERROR", message: "Unable to complete login session." } },
+      { status: 500 }
     );
   }
 }

@@ -1,4 +1,8 @@
-import { dbConnect, isDatabaseConfigured } from "@/lib/db/connect";
+import {
+  dbConnect,
+  isDatabaseConfigured,
+  tryDbConnectForRead,
+} from "@/lib/db/connect";
 import { getDefaultSiteSettings, serializeDoc } from "@/lib/db/serialize";
 import {
   CourseModel,
@@ -27,20 +31,18 @@ const LIST_SEO_SELECT =
   "seo.metaTitle seo.metaDescription seo.ogImage seo.tldrSummary seo.noIndex";
 
 export async function findSiteSettings(): Promise<ISiteSettings> {
-  if (!isDatabaseConfigured()) {
+  if (!(await tryDbConnectForRead())) {
     return getDefaultSiteSettings();
   }
-  await dbConnect();
-  const doc = await SiteSettingsModel.findOne({ key: "global" }).lean();
+  const doc = await SiteSettingsModel.collection.findOne({ key: "global" });
   if (!doc) {
     return getDefaultSiteSettings();
   }
-  return serializeDoc(doc);
+  return serializeDoc(doc as unknown as ISiteSettings);
 }
 
 export async function findPublishedPackages(category?: string): Promise<IPackage[]> {
-  if (!isDatabaseConfigured()) return [];
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return [];
   const filter: Record<string, unknown> = { isPublished: true };
   if (category && category !== "All") {
     filter.category = category;
@@ -55,15 +57,13 @@ export async function findPublishedPackages(category?: string): Promise<IPackage
 }
 
 export async function findPackageBySlug(slug: string): Promise<IPackage | null> {
-  if (!isDatabaseConfigured()) return null;
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return null;
   const doc = await PackageModel.findOne({ slug, isPublished: true }).lean();
   return doc ? serializeDoc(doc) : null;
 }
 
 export async function findPublishedHostingPlans(): Promise<IHostingPlan[]> {
-  if (!isDatabaseConfigured()) return [];
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return [];
   const docs = await HostingPlanModel.find({ isPublished: true })
     .select(
       `slug name tagline tier specs priceYearly currency features isPopular sortOrder updatedAt ${LIST_SEO_SELECT}`
@@ -74,15 +74,13 @@ export async function findPublishedHostingPlans(): Promise<IHostingPlan[]> {
 }
 
 export async function findHostingPlanBySlug(slug: string): Promise<IHostingPlan | null> {
-  if (!isDatabaseConfigured()) return null;
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return null;
   const doc = await HostingPlanModel.findOne({ slug, isPublished: true }).lean();
   return doc ? serializeDoc(doc) : null;
 }
 
 export async function findPublishedServices(featuredOnly = false): Promise<IService[]> {
-  if (!isDatabaseConfigured()) return [];
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return [];
   const filter: Record<string, unknown> = { isPublished: true };
   if (featuredOnly) {
     filter.isFeatured = true;
@@ -97,8 +95,7 @@ export async function findPublishedServices(featuredOnly = false): Promise<IServ
 }
 
 export async function findServiceBySlug(slug: string): Promise<IService | null> {
-  if (!isDatabaseConfigured()) return null;
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return null;
   const doc = await ServiceModel.findOne({ slug, isPublished: true }).lean();
   return doc ? serializeDoc(doc) : null;
 }
@@ -108,8 +105,7 @@ export async function findPublishedProjects(options?: {
   featuredOnly?: boolean;
   limit?: number;
 }): Promise<IProject[]> {
-  if (!isDatabaseConfigured()) return [];
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return [];
   const filter: Record<string, unknown> = { isPublished: true };
   if (options?.category && options.category !== "All") {
     filter.category = options.category;
@@ -130,8 +126,7 @@ export async function findPublishedProjects(options?: {
 }
 
 export async function findProjectBySlug(slug: string): Promise<IProject | null> {
-  if (!isDatabaseConfigured()) return null;
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return null;
   const doc = await ProjectModel.findOne({ slug, isPublished: true }).lean();
   return doc ? serializeDoc(doc) : null;
 }
@@ -142,8 +137,7 @@ export async function findPublishedPosts(options?: {
   page?: number;
   limit?: number;
 }): Promise<{ items: IPost[]; total: number }> {
-  if (!isDatabaseConfigured()) return { items: [], total: 0 };
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return { items: [], total: 0 };
   const filter: Record<string, unknown> = { isPublished: true };
   if (options?.tag) {
     filter.tags = options.tag;
@@ -158,7 +152,7 @@ export async function findPublishedPosts(options?: {
   const [docs, total] = await Promise.all([
     PostModel.find(filter)
       .select(
-        `slug title excerpt coverImage category tags authorName authorRole readingTimeMinutes views publishedAt updatedAt ${LIST_SEO_SELECT}`
+        `slug title excerpt coverImage category tags authorName authorRole readingTimeMinutes views isFeatured publishedAt updatedAt ${LIST_SEO_SELECT}`
       )
       .sort({ publishedAt: -1, createdAt: -1 })
       .skip(skip)
@@ -171,24 +165,46 @@ export async function findPublishedPosts(options?: {
 }
 
 export async function findPostBySlug(slug: string): Promise<IPost | null> {
-  if (!isDatabaseConfigured()) return null;
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return null;
   const doc = await PostModel.findOne({ slug, isPublished: true }).lean();
   return doc ? serializeDoc(doc) : null;
 }
 
-export async function incrementPostViews(slug: string): Promise<void> {
-  if (!isDatabaseConfigured()) return;
-  await dbConnect();
-  await PostModel.updateOne({ slug, isPublished: true }, { $inc: { views: 1 } });
+export async function incrementPostViews(slug: string): Promise<number | null> {
+  if (!(await tryDbConnectForRead())) return null;
+  const updated = await PostModel.findOneAndUpdate(
+    { slug, isPublished: true },
+    { $inc: { views: 1 } },
+    { new: true }
+  )
+    .select("views")
+    .lean();
+  return typeof updated?.views === "number" ? updated.views : null;
+}
+
+export async function findPostViewsMap(
+  slugs?: string[]
+): Promise<Record<string, number>> {
+  if (!(await tryDbConnectForRead())) return {};
+  const filter: Record<string, unknown> = { isPublished: true };
+  if (slugs && slugs.length > 0) {
+    filter.slug = { $in: slugs };
+  }
+  const docs = await PostModel.find(filter).select("slug views").lean();
+  const map: Record<string, number> = {};
+  for (const doc of docs) {
+    if (typeof doc.slug === "string") {
+      map[doc.slug] = typeof doc.views === "number" ? doc.views : 0;
+    }
+  }
+  return map;
 }
 
 export async function findPublishedCourses(options?: {
   type?: string;
   isFree?: boolean;
 }): Promise<ICourse[]> {
-  if (!isDatabaseConfigured()) return [];
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return [];
   const filter: Record<string, unknown> = { isPublished: true };
   if (options?.type && options.type !== "all") {
     filter.type = options.type;
@@ -205,9 +221,10 @@ export async function findPublishedCourses(options?: {
   return serializeDoc(docs);
 }
 
-export async function findActiveRedirects(): Promise<Pick<IRedirect, "fromPath" | "toPath" | "statusCode">[]> {
-  if (!isDatabaseConfigured()) return [];
-  await dbConnect();
+export async function findActiveRedirects(): Promise<
+  Pick<IRedirect, "fromPath" | "toPath" | "statusCode">[]
+> {
+  if (!(await tryDbConnectForRead())) return [];
   const docs = await RedirectModel.find({ isActive: true })
     .select("fromPath toPath statusCode")
     .lean();
@@ -217,8 +234,7 @@ export async function findActiveRedirects(): Promise<Pick<IRedirect, "fromPath" 
 export async function findActiveRedirectByPath(
   fromPath: string
 ): Promise<Pick<IRedirect, "_id" | "fromPath" | "toPath" | "statusCode"> | null> {
-  if (!isDatabaseConfigured()) return null;
-  await dbConnect();
+  if (!(await tryDbConnectForRead())) return null;
   const doc = await RedirectModel.findOne({ fromPath, isActive: true })
     .select("_id fromPath toPath statusCode")
     .lean();
@@ -249,7 +265,9 @@ export async function findInquiries(options?: {
 
   const [docs, total] = await Promise.all([
     InquiryModel.find(filter)
-      .select("type referenceId referenceTitle name email phone company budget message status notes createdAt updatedAt")
+      .select(
+        "type referenceId referenceTitle name email phone company budget message status notes createdAt updatedAt"
+      )
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)

@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache/tags";
+import { tryDbConnectForRead } from "@/lib/db/connect";
 import { getSiteUrl } from "@/lib/env";
 import { formatPrice } from "@/lib/utils";
 import {
@@ -14,7 +15,11 @@ import {
 
 export async function getCachedDiscoveryBundle() {
   "use cache";
-  cacheLife("hours");
+  if (await tryDbConnectForRead()) {
+    cacheLife("hours");
+  } else {
+    cacheLife("seconds");
+  }
   cacheTag(
     CACHE_TAGS.settings,
     CACHE_TAGS.packages,

@@ -74,26 +74,26 @@ async function ServiceDetailContent({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+        <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
           Agency Service
         </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
           {service.title}
         </h1>
         {service.tagline && (
-          <p className="mt-2 text-lg font-medium text-sky-600 dark:text-sky-400">
+          <p className="mt-2 text-lg font-medium text-indigo-600 dark:text-indigo-400">
             {service.tagline}
           </p>
         )}
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
           {service.summary}
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-slate-100 py-5 dark:border-slate-800">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-100 py-5 dark:border-zinc-800">
           <div>
-            <span className="block text-xs uppercase text-slate-500">Starting Investment</span>
-            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+            <span className="block text-xs uppercase text-zinc-500">Starting Investment</span>
+            <span className="text-3xl font-extrabold text-zinc-900 dark:text-white">
               {formatPrice(service.price, service.currency)}
             </span>
           </div>
@@ -139,13 +139,13 @@ async function ServiceDetailContent({
               {service.processSteps.map((step, idx) => (
                 <div
                   key={step.title}
-                  className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800"
+                  className="rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-950/50"
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                     Step 0{idx + 1}
                   </span>
-                  <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{step.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                  <h3 className="mt-1 font-bold text-zinc-900 dark:text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
                     {step.description}
                   </p>
                 </div>
@@ -166,10 +166,10 @@ async function ServiceDetailContent({
               <Link
                 key={item._id}
                 href={`/services/${item.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-sky-400 dark:border-slate-800 dark:bg-slate-900"
+                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <h3 className="font-bold text-slate-900 dark:text-white">{item.title}</h3>
-                <p className="mt-2 text-sm font-semibold text-sky-600">
+                <h3 className="font-bold text-zinc-900 dark:text-white">{item.title}</h3>
+                <p className="mt-2 text-sm font-semibold text-zinc-600 dark:text-zinc-300">
                   From {formatPrice(item.price, item.currency)}
                 </p>
               </Link>

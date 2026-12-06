@@ -56,7 +56,7 @@ export const PATCH = withApiHandler<{ params: Promise<{ resource: string; id: st
 
     await dbConnect();
     const updated = await config.model
-      .findByIdAndUpdate(id, { $set: payload }, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, { $set: payload }, { new: true, runValidators: true, strict: false })
       .lean();
 
     if (!updated) {

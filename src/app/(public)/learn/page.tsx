@@ -8,6 +8,7 @@ import { buildBreadcrumbJsonLd, buildCourseJsonLd } from "@/lib/seo/json-ld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { QuoteModalButton } from "@/components/public/QuoteModalButton";
+import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { formatPrice } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -62,11 +63,11 @@ async function LearnContent({
       ))}
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl">
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <header className="animate-fade-up max-w-3xl">
+        <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
           Engineering &amp; SEO Learning Center
         </h1>
-        <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
+        <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
           Practical tutorials, full-stack courses, and live architecture cohorts taught by
           practicing principal engineers.
         </p>
@@ -85,10 +86,10 @@ async function LearnContent({
               <Link
                 key={opt.value}
                 href={qs ? `/learn?${qs}` : "/learn"}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                   active
-                    ? "bg-sky-600 text-white"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                    ? "bg-zinc-900 text-white shadow-sm dark:bg-zinc-100 dark:text-zinc-900"
+                    : "border border-zinc-200 bg-white text-zinc-700 shadow-xs hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                 }`}
               >
                 {opt.label}
@@ -108,10 +109,10 @@ async function LearnContent({
               <Link
                 key={opt.value}
                 href={qs ? `/learn?${qs}` : "/learn"}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
                   active
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                    ? "bg-zinc-900 text-white shadow-sm dark:bg-white dark:text-zinc-900"
+                    : "border border-zinc-200 bg-white text-zinc-600 shadow-xs hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                 }`}
               >
                 {opt.label}
@@ -123,13 +124,13 @@ async function LearnContent({
 
       {/* Course Cards */}
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {courses.map((course) => (
-          <article
-            key={course._id}
-            className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-          >
+        {courses.map((course, idx) => (
+          <ScrollReveal key={course._id} delay={(idx % 3) * 80} className="flex">
+            <article
+              className="card-elevated-interactive flex w-full flex-col rounded-2xl border border-indigo-200/50 bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold uppercase text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                 <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
                 {course.type}
               </span>
@@ -187,7 +188,8 @@ async function LearnContent({
                 className="w-full"
               />
             </div>
-          </article>
+            </article>
+          </ScrollReveal>
         ))}
       </div>
 

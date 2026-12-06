@@ -105,7 +105,7 @@ const REGISTRY: Record<AdminResourceKey, ResourceConfig> = {
     model: asGenericModel(PostModel),
     cacheTag: CACHE_TAGS.posts,
     listSelect:
-      "slug title category tags authorName readingTimeMinutes views isPublished publishedAt seo updatedAt",
+      "slug title category tags authorName readingTimeMinutes views isFeatured isPublished publishedAt seo updatedAt",
     defaultSort: { publishedAt: -1, createdAt: -1 },
     createSchema: asGenericSchema(PostInputSchema),
     updateSchema: asGenericSchema(PostInputSchema.partial()),
@@ -116,10 +116,21 @@ const REGISTRY: Record<AdminResourceKey, ResourceConfig> = {
       if (typeof next.content === "string" && !next.readingTimeMinutes) {
         next.readingTimeMinutes = estimateReadingTime(next.content);
       }
+      if (typeof next.publishedAt === "string") {
+        const trimmed = next.publishedAt.trim();
+        if (trimmed.length > 0) {
+          const parsed = new Date(trimmed);
+          if (!Number.isNaN(parsed.getTime())) {
+            next.publishedAt = parsed;
+          } else {
+            delete next.publishedAt;
+          }
+        } else {
+          delete next.publishedAt;
+        }
+      }
       if (next.isPublished === true && !next.publishedAt && isCreate) {
         next.publishedAt = new Date();
-      } else if (typeof next.publishedAt === "string" && next.publishedAt.length > 0) {
-        next.publishedAt = new Date(next.publishedAt);
       }
       return next;
     },

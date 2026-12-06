@@ -18,13 +18,14 @@ import {
   createEmptySeo,
   SeoGeoFormSection,
 } from "@/components/admin/SeoGeoFormSection";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { slugify } from "@/lib/utils";
 import type { SeoMetaData } from "@/types";
 
 export interface FieldDefinition {
   name: string;
   label: string;
-  type: "text" | "textarea" | "markdown" | "number" | "boolean" | "select" | "lines" | "comma";
+  type: "text" | "textarea" | "markdown" | "number" | "boolean" | "select" | "lines" | "comma" | "image" | "date";
   required?: boolean;
   placeholder?: string;
   options?: { label: string; value: string }[];
@@ -285,6 +286,7 @@ export function ResourceCrudManager({
                 const label = String(item[titleField] ?? item.slug ?? id);
                 const subVal = subtitleField ? String(item[subtitleField] ?? "") : "";
                 const published = Boolean(item.isPublished);
+
                 return (
                   <tr key={id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                     <td className="px-4 py-3">
@@ -397,6 +399,20 @@ export function ResourceCrudManager({
                 const val = getNestedValue(formState, field.name);
                 const wrapperClass = field.colSpan2 ? "sm:col-span-2" : "";
 
+                if (field.type === "image") {
+                  return (
+                    <ImageUploadField
+                      key={field.name}
+                      label={field.label}
+                      value={String(val ?? "")}
+                      onChange={(nextUrl) =>
+                        setFormState((prev) => setNestedValue(prev, field.name, nextUrl))
+                      }
+                      className={wrapperClass}
+                    />
+                  );
+                }
+
                 if (field.type === "boolean") {
                   return (
                     <label
@@ -463,6 +479,7 @@ export function ResourceCrudManager({
 
                 if (field.type === "lines") {
                   const arr = Array.isArray(val) ? (val as string[]) : [];
+
                   return (
                     <div key={field.name} className={wrapperClass}>
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -492,6 +509,7 @@ export function ResourceCrudManager({
 
                 if (field.type === "comma") {
                   const arr = Array.isArray(val) ? (val as string[]) : [];
+
                   return (
                     <div key={field.name} className={wrapperClass}>
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -513,6 +531,33 @@ export function ResourceCrudManager({
                           )
                         }
                         placeholder={field.placeholder}
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                      />
+                    </div>
+                  );
+                }
+
+                if (field.type === "date") {
+                  const strVal = typeof val === "string" ? val : "";
+                  const dateInputVal = strVal ? strVal.slice(0, 10) : "";
+                  return (
+                    <div key={field.name} className={wrapperClass}>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        {field.label} {field.required && "*"}
+                      </label>
+                      <input
+                        type="date"
+                        required={field.required}
+                        value={dateInputVal}
+                        onChange={(e) =>
+                          setFormState((prev) =>
+                            setNestedValue(
+                              prev,
+                              field.name,
+                              e.target.value ? `${e.target.value}T00:00:00.000Z` : ""
+                            )
+                          )
+                        }
                         className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
                       />
                     </div>

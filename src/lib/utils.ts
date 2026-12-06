@@ -44,6 +44,24 @@ export function estimateReadingTime(content: string): number {
   return Math.max(1, Math.ceil(words / 200));
 }
 
+const DEFAULT_WHATSAPP_URL = "https://wa.me/8801632911828";
+
+/**
+ * Normalizes a WhatsApp phone number or URL to a `https://wa.me/...` inbox link,
+ * defaulting to the primary agency inbox when empty or left on the demo seed number.
+ */
+export function resolveWhatsAppHref(raw?: string): string {
+  const trimmed = raw?.trim() ?? "";
+  if (!trimmed || trimmed.includes("8801700000000")) {
+    return DEFAULT_WHATSAPP_URL;
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  const digits = trimmed.replace(/\D/g, "");
+  return digits ? `https://wa.me/${digits}` : DEFAULT_WHATSAPP_URL;
+}
+
 /**
  * Counts words in text/markdown/HTML content for SEO/JSON-LD wordCount.
  */

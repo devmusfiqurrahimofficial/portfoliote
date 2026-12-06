@@ -56,6 +56,7 @@ export default function AdminLearnPage() {
           ],
         },
         { name: "duration", label: "Duration", type: "text" },
+        { name: "thumbnail", label: "Course Thumbnail Image", type: "image", colSpan2: true },
         { name: "price", label: "Price", type: "number" },
         { name: "currency", label: "Currency", type: "text" },
         { name: "sortOrder", label: "Sort Order", type: "number" },

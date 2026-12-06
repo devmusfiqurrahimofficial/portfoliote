@@ -20,13 +20,13 @@ export function TldrBox({
   return (
     <aside
       aria-label={label}
-      className="rounded-2xl border border-sky-200/80 bg-sky-50/70 p-5 dark:border-sky-500/30 dark:bg-sky-950/25"
+      className="card-elevated rounded-2xl border border-indigo-200/50 border-l-2 border-l-indigo-600 bg-white p-5 transition-all duration-200 dark:border-zinc-800 dark:border-l-indigo-400 dark:bg-zinc-900"
     >
-      <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+      <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
         <Sparkles className="h-4 w-4" aria-hidden="true" />
         <span>{label}</span>
       </div>
-      <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200 sm:text-base">
+      <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-base">
         {summary}
       </p>
     </aside>

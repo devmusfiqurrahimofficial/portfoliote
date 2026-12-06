@@ -35,6 +35,7 @@ async function seed() {
         founderTitle: defaults.founderTitle,
         founderBio: defaults.founderBio,
         founderAvatar: defaults.founderAvatar,
+        resumeUrl: defaults.resumeUrl,
         heroBadge: defaults.heroBadge,
         heroTitle: defaults.heroTitle,
         heroHighlight: defaults.heroHighlight,
@@ -57,7 +58,7 @@ async function seed() {
         geoSeo: defaults.geoSeo,
       },
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   // 2. Packages

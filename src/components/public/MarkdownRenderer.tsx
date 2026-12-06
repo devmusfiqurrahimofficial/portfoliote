@@ -1,4 +1,5 @@
 import React from "react";
+import { extractMarkdownHeadings } from "@/lib/markdown-headings";
 
 function renderInline(text: string): React.ReactNode[] {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
@@ -7,7 +8,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.875em] text-sky-700 dark:bg-slate-800 dark:text-sky-300"
+          className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.875em] text-zinc-900 dark:bg-zinc-800 dark:text-zinc-200"
         >
           {part.slice(1, -1)}
         </code>
@@ -30,9 +31,12 @@ function renderInline(text: string): React.ReactNode[] {
  */
 export function MarkdownRenderer({ content }: { content: string }) {
   const blocks = content.split(/\n{2,}/);
+  const headingByBlock = new Map(
+    extractMarkdownHeadings(content).map((h) => [h.blockIndex, h])
+  );
 
   return (
-    <div className="space-y-5 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <div className="space-y-5 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
       {blocks.map((rawBlock, index) => {
         const block = rawBlock.trim();
         if (!block) return null;
@@ -51,10 +55,12 @@ export function MarkdownRenderer({ content }: { content: string }) {
         }
 
         if (block.startsWith("### ")) {
+          const headingId = headingByBlock.get(index)?.id;
           return (
             <h3
               key={index}
-              className="pt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-white"
+              id={headingId}
+              className="scroll-mt-24 pt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
               {renderInline(block.slice(4))}
             </h3>
@@ -62,10 +68,12 @@ export function MarkdownRenderer({ content }: { content: string }) {
         }
 
         if (block.startsWith("## ")) {
+          const headingId = headingByBlock.get(index)?.id;
           return (
             <h2
               key={index}
-              className="pt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
+              id={headingId}
+              className="scroll-mt-24 pt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
               {renderInline(block.slice(3))}
             </h2>
@@ -73,10 +81,12 @@ export function MarkdownRenderer({ content }: { content: string }) {
         }
 
         if (block.startsWith("# ")) {
+          const headingId = headingByBlock.get(index)?.id;
           return (
             <h2
               key={index}
-              className="pt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
+              id={headingId}
+              className="scroll-mt-24 pt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
               {renderInline(block.slice(2))}
             </h2>

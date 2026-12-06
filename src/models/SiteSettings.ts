@@ -1,4 +1,4 @@
-import { Schema, model, models, type Model } from "mongoose";
+import { deleteModel, Schema, model, models, type Model } from "mongoose";
 
 export interface StatItem {
   label: string;
@@ -57,11 +57,13 @@ export interface ISiteSettings {
   brandName: string;
   tagline: string;
   logoUrl: string;
+  darkLogoUrl: string;
   faviconUrl: string;
   founderName: string;
   founderTitle: string;
   founderBio: string;
   founderAvatar: string;
+  resumeUrl: string;
   heroBadge: string;
   heroTitle: string;
   heroHighlight: string;
@@ -161,11 +163,13 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     brandName: { type: String, required: true, trim: true },
     tagline: { type: String, default: "", trim: true },
     logoUrl: { type: String, default: "", trim: true },
+    darkLogoUrl: { type: String, default: "", trim: true },
     faviconUrl: { type: String, default: "", trim: true },
     founderName: { type: String, default: "", trim: true },
     founderTitle: { type: String, default: "", trim: true },
     founderBio: { type: String, default: "", trim: true },
     founderAvatar: { type: String, default: "", trim: true },
+    resumeUrl: { type: String, default: "", trim: true },
     heroBadge: { type: String, default: "", trim: true },
     heroTitle: { type: String, required: true, trim: true },
     heroHighlight: { type: String, default: "", trim: true },
@@ -189,6 +193,18 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
   },
   { timestamps: true }
 );
+
+if (
+  models.SiteSettings &&
+  (!models.SiteSettings.schema.path("darkLogoUrl") ||
+    !models.SiteSettings.schema.path("resumeUrl"))
+) {
+  try {
+    deleteModel("SiteSettings");
+  } catch {
+    delete models.SiteSettings;
+  }
+}
 
 export const SiteSettingsModel: Model<ISiteSettings> =
   (models.SiteSettings as Model<ISiteSettings> | undefined) ||

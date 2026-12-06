@@ -8,3 +8,4 @@ export { PostModel, type IPost } from "./Post";
 export { CourseModel, type ICourse, type CourseModule } from "./Course";
 export { InquiryModel, type IInquiry, type InquiryStatus, type InquiryType } from "./Inquiry";
 export { RedirectModel, type IRedirect } from "./Redirect";
+export { MediaAssetModel, type IMediaAsset } from "./MediaAsset";

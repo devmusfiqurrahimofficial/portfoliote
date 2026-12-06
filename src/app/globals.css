@@ -3,21 +3,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f4f4f6;
+  --foreground: #18181b;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --accent: #0284c7;
+  --surface-muted: #ececef;
+  --border: #e4e4e7;
+  --accent: #4f46e5;
 }
 
 .dark {
-  --background: #050816;
-  --foreground: #f1f5f9;
-  --surface: #0b1120;
-  --surface-muted: #111827;
-  --border: #1e293b;
-  --accent: #38bdf8;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --surface: #111114;
+  --surface-muted: #18181b;
+  --border: #27272a;
+  --accent: #fafafa;
 }
 
 @theme inline {
@@ -32,7 +32,217 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  animation: theme-color-sequence-light 14s ease-in-out infinite;
+}
+
+.dark body {
+  animation: theme-color-sequence-dark 14s ease-in-out infinite;
+}
+
+.logo-light {
+  display: block;
+}
+
+.dark .logo-light {
+  display: none;
+}
+
+.logo-dark {
+  display: none;
+}
+
+.dark .logo-dark {
+  display: block;
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-rtl-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl var(--marquee-duration, 45s) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-ltr-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr var(--marquee-duration, 45s) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.marquee-wrapper:hover .marquee-rtl-track,
+.marquee-wrapper:focus-within .marquee-rtl-track,
+.marquee-wrapper:hover .marquee-ltr-track,
+.marquee-wrapper:focus-within .marquee-ltr-track {
+  animation-play-state: paused;
+}
+
+.card-elevated,
+.card-elevated-interactive {
+  box-shadow:
+    0 0 0 2px rgba(79, 70, 229, 0.36),
+    0 18px 40px -4px rgba(79, 70, 229, 0.42),
+    0 10px 22px -2px rgba(15, 23, 42, 0.22);
+}
+
+.dark .card-elevated,
+.dark .card-elevated-interactive {
+  box-shadow: none;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-breathe {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes ping-gentle {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  75%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-breathe {
+  animation: hero-breathe 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-ping-gentle {
+  animation: ping-gentle 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+@keyframes theme-color-sequence-light {
+  0%,
+  100% {
+    background-color: #eef2ff;
+  }
+  25% {
+    background-color: #dbeafe;
+  }
+  50% {
+    background-color: #e0e7ff;
+  }
+  75% {
+    background-color: #ede9fe;
+  }
+}
+
+@keyframes theme-color-sequence-dark {
+  0%,
+  100% {
+    background-color: #09090b;
+  }
+  25% {
+    background-color: #111633;
+  }
+  50% {
+    background-color: #0b1c2e;
+  }
+  75% {
+    background-color: #191130;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .dark body,
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-modal-in,
+  .animate-hero-breathe,
+  .animate-ping-gentle,
+  .marquee-rtl-track,
+  .marquee-ltr-track {
+    animation: none !important;
+  }
 }

@@ -34,8 +34,8 @@ export default async function PostOpenGraphImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #020617 0%, #0f172a 60%, #172554 100%)",
-          color: "#f8fafc",
+          background: "#09090b",
+          color: "#fafafa",
           fontFamily: "sans-serif",
         }}
       >
@@ -54,7 +54,7 @@ export default async function PostOpenGraphImage({
           >
             {category}
           </div>
-          <div style={{ fontSize: "22px", fontWeight: 700, color: "#38bdf8" }}>{brand}</div>
+          <div style={{ fontSize: "22px", fontWeight: 700, color: "#818cf8" }}>{brand}</div>
         </div>
 
         <div

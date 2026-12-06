@@ -22,8 +22,8 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #090d16 0%, #0f172a 55%, #1e1b4b 100%)",
-          color: "#f8fafc",
+          background: "#09090b",
+          color: "#fafafa",
           fontFamily: "sans-serif",
         }}
       >
@@ -42,7 +42,7 @@ export default async function OpenGraphImage() {
               fontSize: "28px",
               fontWeight: 700,
               letterSpacing: "-0.02em",
-              color: "#38bdf8",
+              color: "#818cf8",
             }}
           >
             <span>{brand}</span>

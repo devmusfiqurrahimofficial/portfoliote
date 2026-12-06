@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300"
+        className="min-h-full flex flex-col text-[var(--foreground)] selection:bg-zinc-900/10 selection:text-zinc-900 dark:selection:bg-zinc-100/20 dark:selection:text-zinc-100"
       >
         <JsonLd data={globalGraph} />
         {children}

@@ -68,22 +68,22 @@ async function HostingDetailContent({ params }: { params: Promise<{ slug: string
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+        <span className="inline-flex rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
           {plan.tier} Tier
         </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
           {plan.name}
         </h1>
-        <p className="mt-2 text-lg text-slate-600 dark:text-slate-300">{plan.tagline}</p>
+        <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{plan.tagline}</p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-slate-100 py-5 dark:border-slate-800">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-100 py-5 dark:border-zinc-800">
           <div>
-            <span className="block text-xs uppercase text-slate-500">Annual Billing</span>
-            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+            <span className="block text-xs uppercase text-zinc-500">Annual Billing</span>
+            <span className="text-3xl font-extrabold text-zinc-900 dark:text-white">
               {formatPrice(plan.priceYearly, plan.currency)}
             </span>{" "}
-            <span className="text-sm text-slate-500">/ year</span>
+            <span className="text-sm text-zinc-500">/ year</span>
           </div>
           <QuoteModalButton
             label="Order Hosting Plan"
@@ -142,11 +142,11 @@ async function HostingDetailContent({ params }: { params: Promise<{ slug: string
               <Link
                 key={item._id}
                 href={`/hosting-plans/${item.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-sky-400 dark:border-slate-800 dark:bg-slate-900"
+                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <h3 className="font-bold text-slate-900 dark:text-white">{item.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{item.specs.cpu} • {item.specs.ram}</p>
-                <p className="mt-2 text-base font-bold text-sky-600 dark:text-sky-400">
+                <h3 className="font-bold text-zinc-900 dark:text-white">{item.name}</h3>
+                <p className="mt-1 text-sm text-zinc-500">{item.specs.cpu} • {item.specs.ram}</p>
+                <p className="mt-2 text-base font-bold text-zinc-900 dark:text-zinc-100">
                   {formatPrice(item.priceYearly, item.currency)} / yr
                 </p>
               </Link>

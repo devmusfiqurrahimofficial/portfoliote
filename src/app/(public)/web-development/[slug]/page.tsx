@@ -74,27 +74,27 @@ async function PackageDetailContent({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+        <span className="inline-flex rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
           {pkg.category}
         </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
           {pkg.title}
         </h1>
-        <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">{pkg.subtitle}</p>
+        <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">{pkg.subtitle}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-6 border-y border-slate-100 py-5 dark:border-slate-800">
+        <div className="mt-6 flex flex-wrap items-center gap-6 border-y border-zinc-100 py-5 dark:border-zinc-800">
           <div>
-            <span className="block text-xs uppercase text-slate-500">Investment</span>
-            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+            <span className="block text-xs uppercase text-zinc-500">Investment</span>
+            <span className="text-3xl font-extrabold text-zinc-900 dark:text-white">
               {formatPrice(pkg.price, pkg.currency)}
             </span>{" "}
-            <span className="text-xs text-slate-500">/ {pkg.billingCycle}</span>
+            <span className="text-xs text-zinc-500">/ {pkg.billingCycle}</span>
           </div>
           <div>
-            <span className="block text-xs uppercase text-slate-500">Turnaround</span>
-            <span className="inline-flex items-center gap-1.5 text-base font-semibold text-slate-900 dark:text-white">
-              <Clock className="h-4 w-4 text-sky-600" aria-hidden="true" />
+            <span className="block text-xs uppercase text-zinc-500">Turnaround</span>
+            <span className="inline-flex items-center gap-1.5 text-base font-semibold text-zinc-900 dark:text-white">
+              <Clock className="h-4 w-4 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
               {pkg.deliveryDays} Days
             </span>
           </div>
@@ -146,11 +146,11 @@ async function PackageDetailContent({
               <Link
                 key={item._id}
                 href={`/web-development/${item.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-sky-400 dark:border-slate-800 dark:bg-slate-900"
+                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <p className="text-xs font-semibold text-sky-600 dark:text-sky-400">{item.category}</p>
-                <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{item.title}</h3>
-                <p className="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
+                <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">{item.category}</p>
+                <h3 className="mt-1 font-bold text-zinc-900 dark:text-white">{item.title}</h3>
+                <p className="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
                   {formatPrice(item.price, item.currency)}
                 </p>
               </Link>

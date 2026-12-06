@@ -14,7 +14,7 @@ import { SiteSettingsUpdateSchema } from "@/validators/cms.validator";
 export const GET = withApiHandler(async (request) => {
   await requireAdminApi(request);
   const settings = await findSiteSettings();
-  return jsonOk(settings);
+  return jsonOk(settings, { cacheControl: "no-store" });
 });
 
 export const PUT = withApiHandler(async (request) => {
@@ -22,11 +22,15 @@ export const PUT = withApiHandler(async (request) => {
   const payload = await parseValidatedBody(request, SiteSettingsUpdateSchema);
   await dbConnect();
 
-  const updated = await SiteSettingsModel.findOneAndUpdate(
+  const now = new Date();
+  const updated = await SiteSettingsModel.collection.findOneAndUpdate(
     { key: "global" },
-    { $set: { ...payload, key: "global" } },
-    { upsert: true, new: true, runValidators: true }
-  ).lean();
+    {
+      $set: { ...payload, key: "global", updatedAt: now },
+      $setOnInsert: { createdAt: now },
+    },
+    { upsert: true, returnDocument: "after" }
+  );
 
   revalidateCmsTags(CACHE_TAGS.settings);
   return jsonOk(serializeDoc(updated));

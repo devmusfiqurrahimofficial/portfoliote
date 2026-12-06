@@ -1,4 +1,4 @@
-import { Schema, model, models, type Model } from "mongoose";
+import { deleteModel, Schema, model, models, type Model } from "mongoose";
 import { SeoSubSchema } from "@/models/schemas/seo.schema";
 import type { SeoMetaData } from "@/types";
 
@@ -15,6 +15,7 @@ export interface IPost {
   authorRole: string;
   readingTimeMinutes: number;
   views: number;
+  isFeatured: boolean;
   isPublished: boolean;
   publishedAt?: Date;
   seo: SeoMetaData;
@@ -35,6 +36,7 @@ const PostSchema = new Schema<IPost>(
     authorRole: { type: String, default: "Principal Full-Stack Engineer", trim: true },
     readingTimeMinutes: { type: Number, default: 5, min: 1 },
     views: { type: Number, default: 0, min: 0 },
+    isFeatured: { type: Boolean, default: false },
     isPublished: { type: Boolean, default: true },
     publishedAt: { type: Date },
     seo: { type: SeoSubSchema, default: () => ({}) },
@@ -43,9 +45,18 @@ const PostSchema = new Schema<IPost>(
 );
 
 PostSchema.index({ isPublished: 1, publishedAt: -1 });
+PostSchema.index({ isPublished: 1, isFeatured: -1, publishedAt: -1 });
 PostSchema.index({ isPublished: 1, tags: 1, publishedAt: -1 });
 PostSchema.index({ isPublished: 1, category: 1, publishedAt: -1 });
 PostSchema.index({ title: "text", excerpt: "text", content: "text", tags: "text" });
+
+if (models.Post && !models.Post.schema.path("isFeatured")) {
+  try {
+    deleteModel("Post");
+  } catch {
+    delete models.Post;
+  }
+}
 
 export const PostModel: Model<IPost> =
   (models.Post as Model<IPost> | undefined) || model<IPost>("Post", PostSchema);

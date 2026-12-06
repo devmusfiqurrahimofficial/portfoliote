@@ -21,7 +21,7 @@ async function AdminGuard({ children }: { children: ReactNode }) {
 
   return (
     <ToastProvider>
-      <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950 lg:flex-row">
+      <div className="flex min-h-screen flex-col bg-transparent lg:flex-row">
         <AdminSidebar userEmail={session.email} />
         <main className="flex-1 overflow-y-auto p-4 sm:p-8">{children}</main>
       </div>
@@ -33,7 +33,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500 dark:bg-slate-950">
+        <div className="flex min-h-screen items-center justify-center bg-transparent text-sm text-slate-500">
           Loading Admin Control Center...
         </div>
       }
