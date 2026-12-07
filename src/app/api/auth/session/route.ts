@@ -68,12 +68,20 @@ export async function POST(request: NextRequest) {
 
   try {
     const seedAdminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
+    // An unverified email must never claim an existing account or the seed admin role.
     const defaultRole: UserRole =
-      seedAdminEmail && fbUser.email === seedAdminEmail ? "admin" : "client";
+      fbUser.emailVerified && seedAdminEmail && fbUser.email === seedAdminEmail ? "admin" : "client";
 
     let user = await UserModel.findOne({ firebaseUid: fbUser.uid }).select(
       "_id firebaseUid email name avatar role isActive"
     );
+
+    if (!user && !fbUser.emailVerified) {
+      return NextResponse.json(
+        { success: false, error: { code: "FORBIDDEN", message: "Please verify your email address before signing in." } },
+        { status: 403 }
+      );
+    }
 
     if (!user) {
       // Check if an account was pre-created by email

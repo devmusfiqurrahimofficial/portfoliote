@@ -1,7 +1,5 @@
-import { revalidateTag } from "next/cache";
 import { jsonOk, RateLimitError, withApiHandler } from "@/lib/api/handler";
 import { checkRateLimit } from "@/lib/api/rate-limit";
-import { CACHE_TAGS } from "@/lib/cache/tags";
 import {
   findPostViewsMap,
   incrementPostViews,
@@ -25,12 +23,9 @@ export const POST = withApiHandler<{ params: Promise<{ slug: string }> }>(
       throw new RateLimitError();
     }
     const { slug } = await context.params;
+    // No cache revalidation here: counts are fetched live by <LivePostViews>, and expiring the
+    // `posts` tag on every view would re-render the home page, sitemap and RSS per visitor.
     const views = await incrementPostViews(slug);
-
-    if (views !== null) {
-      revalidateTag(CACHE_TAGS.posts, { expire: 0 });
-      revalidateTag(`post:${slug}`, { expire: 0 });
-    }
 
     return jsonOk(
       { counted: views !== null, views },

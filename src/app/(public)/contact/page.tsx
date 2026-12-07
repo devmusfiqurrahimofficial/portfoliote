@@ -71,57 +71,57 @@ async function ContactContent({
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
               Direct Contact Channels
             </h2>
-            <dl className="mt-5 space-y-4 text-sm">
+            <div className="mt-5 space-y-4 text-sm">
               {settings.email && (
                 <div className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs font-semibold uppercase text-zinc-500">Email</dt>
-                    <dd>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase text-zinc-500">Email</p>
+                    <p>
                       <a
                         href={`mailto:${settings.email}`}
-                        className="font-medium text-zinc-900 hover:underline dark:text-white"
+                        className="break-all font-medium text-zinc-900 hover:underline dark:text-white"
                       >
                         {settings.email}
                       </a>
-                    </dd>
+                    </p>
                   </div>
                 </div>
               )}
               {settings.phone && (
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs font-semibold uppercase text-zinc-500">Phone</dt>
-                    <dd className="font-medium text-zinc-900 dark:text-white">{settings.phone}</dd>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase text-zinc-500">Phone</p>
+                    <p className="font-medium text-zinc-900 dark:text-white">{settings.phone}</p>
                   </div>
                 </div>
               )}
               {settings.address && (
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs font-semibold uppercase text-zinc-500">Studio</dt>
-                    <dd className="text-zinc-700 dark:text-zinc-300">{settings.address}</dd>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase text-zinc-500">Studio</p>
+                    <p className="text-zinc-700 dark:text-zinc-300">{settings.address}</p>
                   </div>
                 </div>
               )}
               {settings.workingHours && (
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs font-semibold uppercase text-zinc-500">Hours</dt>
-                    <dd className="text-zinc-700 dark:text-zinc-300">{settings.workingHours}</dd>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase text-zinc-500">Hours</p>
+                    <p className="text-zinc-700 dark:text-zinc-300">{settings.workingHours}</p>
                   </div>
                 </div>
               )}
-            </dl>
+            </div>
 
             <a
               href={resolveWhatsAppHref(settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-md hover:shadow-emerald-500/30 active:translate-y-0"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-zinc-950 shadow-sm shadow-emerald-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-md hover:shadow-emerald-500/30 active:translate-y-0"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>Chat Instantly on WhatsApp</span>
@@ -150,7 +150,7 @@ export default function ContactPage(props: PageProps<"/contact">) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
           Loading contact page...
         </div>
       }

@@ -175,7 +175,7 @@ export async function incrementPostViews(slug: string): Promise<number | null> {
   const updated = await PostModel.findOneAndUpdate(
     { slug, isPublished: true },
     { $inc: { views: 1 } },
-    { new: true }
+    { returnDocument: "after" }
   )
     .select("views")
     .lean();

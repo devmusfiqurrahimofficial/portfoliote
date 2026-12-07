@@ -27,6 +27,10 @@ import { InsightCard } from "@/components/public/InsightCard";
 import { ResumeButton } from "@/components/public/ResumeButton";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { HeroBackgroundVideo } from "@/components/public/HeroBackgroundVideo";
+import { DragMarquee } from "@/components/public/DragMarquee";
+
+// Each marquee renders its items twice; more than this bloats the DOM/RSC payload for little value.
+const HOME_CAROUSEL_LIMIT = 8;
 
 function buildMarqueeConfig<T>(items: T[], minItems = 6) {
   const repeatCount =
@@ -69,7 +73,7 @@ export default async function HomePage() {
       getCachedPackages(),
       getCachedServices(false),
       getCachedProjects(),
-      getCachedPosts({ limit: 50 }),
+      getCachedPosts({ limit: HOME_CAROUSEL_LIMIT }),
     ]);
 
   const featuredPackages = packages.slice(0, 3);
@@ -80,7 +84,7 @@ export default async function HomePage() {
   const clientProjects = [
     ...allProjects.filter((p) => p.isFeatured),
     ...allProjects.filter((p) => !p.isFeatured),
-  ];
+  ].slice(0, HOME_CAROUSEL_LIMIT);
   const { group: carouselGroup, durationSeconds: carouselDurationSeconds } =
     buildMarqueeConfig(clientProjects);
   const insightPosts = postsResult.items;
@@ -235,7 +239,7 @@ export default async function HomePage() {
                 {settings.founderName || settings.brandName}
               </h2>
               {settings.founderTitle && (
-                <p className="mt-1.5 text-base font-medium text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1.5 text-base font-medium text-zinc-600 dark:text-zinc-400">
                   {settings.founderTitle}
                 </p>
               )}
@@ -245,19 +249,19 @@ export default async function HomePage() {
               </p>
 
               {/* Quiet Typographic Metadata Strip */}
-              <dl className="my-8 grid grid-cols-1 gap-5 border-y border-zinc-200/80 py-5 dark:border-zinc-800 sm:grid-cols-2">
+              <div className="my-8 grid grid-cols-1 gap-5 border-y border-zinc-200/80 py-5 dark:border-zinc-800 sm:grid-cols-2">
                 {settings.geoSeo.geoTarget.city && (
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200/80 bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                       <MapPin className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                         Base Location
-                      </dt>
-                      <dd className="mt-0.5 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      </p>
+                      <p className="mt-0.5 break-words text-sm font-medium text-zinc-900 dark:text-zinc-100">
                         {settings.geoSeo.geoTarget.city}, {settings.geoSeo.geoTarget.country}
-                      </dd>
+                      </p>
                     </div>
                   </div>
                 )}
@@ -267,17 +271,17 @@ export default async function HomePage() {
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200/80 bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                       <Globe2 className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                         Client Reach
-                      </dt>
-                      <dd className="mt-0.5 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      </p>
+                      <p className="mt-0.5 break-words text-sm font-medium text-zinc-900 dark:text-zinc-100">
                         {settings.geoSeo.geoTarget.serviceAreas.slice(0, 3).join(" · ")}
-                      </dd>
+                      </p>
                     </div>
                   </div>
                 )}
-              </dl>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
@@ -475,15 +479,11 @@ export default async function HomePage() {
               </div>
             </ScrollReveal>
 
-            <div
-              className="marquee-wrapper relative mt-4 w-full overflow-hidden py-8"
-              style={{ ["--marquee-duration" as string]: `${carouselDurationSeconds}s` }}
-            >
-              <div className="marquee-rtl-track">
+            <DragMarquee direction="rtl" durationSeconds={carouselDurationSeconds}>
                 {[0, 1].map((copyIdx) => (
                   <div
                     key={copyIdx}
-                    aria-hidden={copyIdx === 1}
+                    inert={copyIdx === 1}
                     className="flex shrink-0"
                   >
                     {carouselGroup.map((project, itemIdx) => {
@@ -512,7 +512,6 @@ export default async function HomePage() {
                           <h3 className="mt-2 text-xl font-bold text-zinc-900 dark:text-white">
                             <Link
                               href={`/portfolio/${project.slug}`}
-                              tabIndex={copyIdx === 1 ? -1 : undefined}
                               className="transition-colors hover:text-zinc-600 dark:hover:text-zinc-300"
                             >
                               {project.title}
@@ -534,7 +533,6 @@ export default async function HomePage() {
                             <div className="flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
                               <Link
                                 href={`/portfolio/${project.slug}`}
-                                tabIndex={copyIdx === 1 ? -1 : undefined}
                                 className="text-sm font-semibold text-indigo-600 hover:text-indigo-500 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
                               >
                                 Read Case Study
@@ -544,7 +542,6 @@ export default async function HomePage() {
                                   href={project.liveUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  tabIndex={copyIdx === 1 ? -1 : undefined}
                                   className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-950 dark:hover:text-white"
                                 >
                                   Live <ExternalLink className="h-3.5 w-3.5" />
@@ -558,8 +555,7 @@ export default async function HomePage() {
                   })}
                   </div>
                 ))}
-              </div>
-            </div>
+            </DragMarquee>
           </div>
         </section>
       )}
@@ -587,15 +583,11 @@ export default async function HomePage() {
               </div>
             </ScrollReveal>
 
-            <div
-              className="marquee-wrapper relative mt-4 w-full overflow-hidden py-8"
-              style={{ ["--marquee-duration" as string]: `${insightDurationSeconds}s` }}
-            >
-              <div className="marquee-ltr-track">
+            <DragMarquee direction="ltr" durationSeconds={insightDurationSeconds}>
                 {[0, 1].map((copyIdx) => (
                   <div
                     key={copyIdx}
-                    aria-hidden={copyIdx === 1}
+                    inert={copyIdx === 1}
                     className="flex shrink-0"
                   >
                     {insightCarouselGroup.map((post, itemIdx) => (
@@ -608,8 +600,7 @@ export default async function HomePage() {
                     ))}
                   </div>
                 ))}
-              </div>
-            </div>
+            </DragMarquee>
           </div>
         </section>
       )}

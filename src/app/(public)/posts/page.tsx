@@ -97,7 +97,7 @@ async function PostsContent({
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {postsResult.items.map((post, idx) => (
           <ScrollReveal key={post._id} delay={(idx % 3) * 80} className="flex">
-            <InsightCard post={post} className="w-full" />
+            <InsightCard post={post} className="w-full" preload={idx === 0} />
           </ScrollReveal>
         ))}
       </div>
@@ -141,7 +141,7 @@ export default function PostsPage(props: PageProps<"/posts">) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
           Loading insights...
         </div>
       }

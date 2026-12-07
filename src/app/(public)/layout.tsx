@@ -23,7 +23,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="animate-fade-in fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-1 hover:bg-[#1ebe5d] hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0"
+        className="animate-fade-in fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-1 hover:bg-[#1ebe5d] hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0"
       >
         <span className="relative flex items-center justify-center">
           <span className="animate-ping-gentle absolute inline-flex h-full w-full rounded-full bg-white/45" />

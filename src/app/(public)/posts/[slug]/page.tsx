@@ -187,7 +187,7 @@ async function PostDetailContent({
                 src={post.coverImage}
                 alt={post.title}
                 fill
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 840px"
                 className="object-cover"
               />
@@ -330,7 +330,7 @@ export default function PostDetailPage(props: PageProps<"/posts/[slug]">) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
           Loading article...
         </div>
       }

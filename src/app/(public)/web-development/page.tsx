@@ -205,7 +205,7 @@ export default function WebDevelopmentPage(props: PageProps<"/web-development">)
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
           Loading packages...
         </div>
       }

@@ -17,7 +17,9 @@ import {
 function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = searchParams.get("next") || "/admin";
+  const rawNext = searchParams.get("next") ?? "";
+  // Same-origin paths only: blocks open redirects like `//evil.com`, `/\evil.com`, or `https://…`.
+  const nextPath = /^\/(?![/\\])/.test(rawNext) ? rawNext : "/admin";
   const initialError =
     searchParams.get("error") === "forbidden"
       ? "Your account does not have Admin CMS permissions."

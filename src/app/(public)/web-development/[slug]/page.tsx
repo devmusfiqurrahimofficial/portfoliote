@@ -164,7 +164,7 @@ async function PackageDetailContent({
 
 export default function PackageDetailPage(props: PageProps<"/web-development/[slug]">) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">Loading package...</div>}>
+    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">Loading package...</div>}>
       <PackageDetailContent params={props.params} />
     </Suspense>
   );

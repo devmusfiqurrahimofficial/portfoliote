@@ -185,7 +185,7 @@ export default function ServiceDetailPage(props: PageProps<"/services/[slug]">) 
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">
           Loading service details...
         </div>
       }

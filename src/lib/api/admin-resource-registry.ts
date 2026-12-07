@@ -178,7 +178,8 @@ const REGISTRY: Record<AdminResourceKey, ResourceConfig> = {
 };
 
 export function getAdminResourceConfig(resource: string): ResourceConfig | null {
-  if (resource in REGISTRY) {
+  // hasOwn, not `in`: `in` matches prototype keys like "constructor" and crashes the route.
+  if (Object.hasOwn(REGISTRY, resource)) {
     return REGISTRY[resource as AdminResourceKey];
   }
   return null;

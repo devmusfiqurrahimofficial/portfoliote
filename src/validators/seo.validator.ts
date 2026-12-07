@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+// Must run before any schema is built (Zod reads it at construction). This module is the first
+// validator evaluated, so it lives here. It skips Zod's `new Function` JIT probe, which the
+// production CSP (no 'unsafe-eval') blocks and reports as a violation.
+z.config({ jitless: true });
+
 export const SeoFaqItemSchema = z.object({
   question: z.string().trim().min(1, "Question is required").max(240),
   answer: z.string().trim().min(1, "Answer is required").max(2000),

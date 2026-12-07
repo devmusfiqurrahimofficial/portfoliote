@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f4f4f6;
+  --background: #eef2ff;
   --foreground: #18181b;
   --surface: #ffffff;
   --surface-muted: #ececef;
@@ -35,11 +35,6 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  animation: theme-color-sequence-light 14s ease-in-out infinite;
-}
-
-.dark body {
-  animation: theme-color-sequence-dark 14s ease-in-out infinite;
 }
 
 .logo-light {
@@ -56,47 +51,6 @@ body {
 
 .dark .logo-dark {
   display: block;
-}
-
-@keyframes marquee-rtl {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-rtl-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-rtl var(--marquee-duration, 45s) linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-@keyframes marquee-ltr {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
-.marquee-ltr-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr var(--marquee-duration, 45s) linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.marquee-wrapper:hover .marquee-rtl-track,
-.marquee-wrapper:focus-within .marquee-rtl-track,
-.marquee-wrapper:hover .marquee-ltr-track,
-.marquee-wrapper:focus-within .marquee-ltr-track {
-  animation-play-state: paused;
 }
 
 .card-elevated,
@@ -201,48 +155,12 @@ body {
   animation-delay: 400ms;
 }
 
-@keyframes theme-color-sequence-light {
-  0%,
-  100% {
-    background-color: #eef2ff;
-  }
-  25% {
-    background-color: #dbeafe;
-  }
-  50% {
-    background-color: #e0e7ff;
-  }
-  75% {
-    background-color: #ede9fe;
-  }
-}
-
-@keyframes theme-color-sequence-dark {
-  0%,
-  100% {
-    background-color: #09090b;
-  }
-  25% {
-    background-color: #111633;
-  }
-  50% {
-    background-color: #0b1c2e;
-  }
-  75% {
-    background-color: #191130;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  body,
-  .dark body,
   .animate-fade-up,
   .animate-fade-in,
   .animate-modal-in,
   .animate-hero-breathe,
-  .animate-ping-gentle,
-  .marquee-rtl-track,
-  .marquee-ltr-track {
+  .animate-ping-gentle {
     animation: none !important;
   }
 }

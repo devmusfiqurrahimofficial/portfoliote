@@ -10,6 +10,8 @@ interface InsightCardProps {
   showTags?: boolean;
   headingAs?: "h2" | "h3";
   className?: string;
+  /** Set on the first above-the-fold card so its cover image is not lazy-loaded (LCP). */
+  preload?: boolean;
 }
 
 export function InsightCard({
@@ -18,6 +20,7 @@ export function InsightCard({
   showTags = true,
   headingAs = "h2",
   className = "",
+  preload = false,
 }: InsightCardProps) {
   const displayDate = new Date(post.publishedAt ?? post.updatedAt ?? post.createdAt);
   const HeadingTag = headingAs;
@@ -37,6 +40,7 @@ export function InsightCard({
             src={post.coverImage}
             alt={post.title}
             fill
+            preload={preload}
             sizes={compact ? "(max-width: 768px) 100vw, 360px" : "(max-width: 768px) 100vw, 400px"}
             className="object-cover transition duration-300 group-hover:scale-[1.03]"
           />

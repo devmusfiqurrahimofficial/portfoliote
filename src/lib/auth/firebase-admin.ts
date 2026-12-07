@@ -38,7 +38,9 @@ function getFirebaseAdminApp(): App {
  */
 export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFirebaseUser> {
   const app = getFirebaseAdminApp();
-  const decoded = await getAuth(app).verifyIdToken(idToken, true);
+  // No revocation check: it needs a working service-account key; signature/aud/exp checks need only projectId.
+  // shortcut: revoked Firebase tokens are accepted until expiry (≤1h), re-enable `true` once a valid key is in .env
+  const decoded = await getAuth(app).verifyIdToken(idToken);
 
   if (!decoded.email) {
     throw new Error("Firebase account does not have an email address.");

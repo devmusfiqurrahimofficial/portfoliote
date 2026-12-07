@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 const THEME_EVENT = "agency-theme-change";
 
@@ -24,13 +24,6 @@ function getServerSnapshot(): boolean {
 
 export function ThemeToggle() {
   const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const activeDark = stored === "dark";
-    document.documentElement.classList.toggle("dark", activeDark);
-    window.dispatchEvent(new Event(THEME_EVENT));
-  }, []);
 
   function toggleTheme() {
     const next = !isDark;

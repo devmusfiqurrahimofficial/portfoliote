@@ -97,6 +97,7 @@ async function PortfolioContent({
                   src={project.thumbnail}
                   alt={project.title}
                   fill
+                  preload={idx === 0}
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover"
                 />
@@ -110,7 +111,7 @@ async function PortfolioContent({
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-6 wrap-anywhere">
               {project.clientName && (
                 <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
                   {project.clientName}
@@ -202,7 +203,7 @@ export default function PortfolioPage(props: PageProps<"/portfolio">) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
           Loading portfolio...
         </div>
       }

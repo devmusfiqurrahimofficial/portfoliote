@@ -68,7 +68,7 @@ async function ProjectDetailContent({
   const faqSchema = buildFaqJsonLd(project.seo?.faqs ?? []);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-5xl px-4 py-12 wrap-anywhere sm:px-6 lg:px-8">
       <JsonLd data={buildProjectJsonLd(settings, project)} />
       <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
       {faqSchema && <JsonLd data={faqSchema} />}
@@ -98,7 +98,7 @@ async function ProjectDetailContent({
               src={project.thumbnail}
               alt={project.title}
               fill
-              priority
+              preload
               sizes="(max-width: 1024px) 100vw, 960px"
               className="object-cover"
             />
@@ -225,7 +225,7 @@ export default function ProjectDetailPage(props: PageProps<"/portfolio/[slug]">)
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">
           Loading case study...
         </div>
       }

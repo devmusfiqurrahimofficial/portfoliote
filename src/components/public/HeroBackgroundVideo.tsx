@@ -24,6 +24,11 @@ export function HeroBackgroundVideo({
     const primary = videoARef.current;
     const secondary = videoBRef.current;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      primary?.pause();
+      return;
+    }
+
     if (primary) {
       primary.muted = true;
       primary.defaultMuted = true;
@@ -32,7 +37,6 @@ export function HeroBackgroundVideo({
     if (secondary) {
       secondary.muted = true;
       secondary.defaultMuted = true;
-      secondary.load();
     }
 
     return () => {
@@ -106,6 +110,10 @@ export function HeroBackgroundVideo({
             muted
             playsInline
             preload="auto"
+            // Warm the crossfade twin only once the first copy is buffered (served from HTTP cache).
+            onCanPlayThrough={() => {
+              if (videoBRef.current) videoBRef.current.preload = "auto";
+            }}
             onTimeUpdate={() => handleTimeUpdate(0)}
             onEnded={() => triggerSeamlessHandoff(0)}
             className={`absolute inset-0 h-full w-full object-contain object-left-top transition-opacity duration-700 ease-in-out ${
@@ -118,7 +126,7 @@ export function HeroBackgroundVideo({
             autoPlay={false}
             muted
             playsInline
-            preload="auto"
+            preload="none"
             onTimeUpdate={() => handleTimeUpdate(1)}
             onEnded={() => triggerSeamlessHandoff(1)}
             className={`absolute inset-0 h-full w-full object-contain object-left-top transition-opacity duration-700 ease-in-out ${

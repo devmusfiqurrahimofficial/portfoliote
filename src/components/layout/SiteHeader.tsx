@@ -122,7 +122,7 @@ export function SiteHeader({
                   alt={brandName}
                   width={160}
                   height={40}
-                  priority
+                  preload
                   className={`h-10 w-auto max-w-[160px] rounded-lg object-contain ${
                     darkSrc && darkSrc !== lightSrc ? "logo-light" : ""
                   }`}
@@ -134,7 +134,6 @@ export function SiteHeader({
                   alt={brandName}
                   width={160}
                   height={40}
-                  priority
                   className="logo-dark h-10 w-auto max-w-[160px] rounded-lg object-contain"
                 />
               )}

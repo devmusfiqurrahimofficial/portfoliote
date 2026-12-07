@@ -160,7 +160,7 @@ async function HostingDetailContent({ params }: { params: Promise<{ slug: string
 
 export default function HostingDetailPage(props: PageProps<"/hosting-plans/[slug]">) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">Loading plan...</div>}>
+    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">Loading plan...</div>}>
       <HostingDetailContent params={props.params} />
     </Suspense>
   );
