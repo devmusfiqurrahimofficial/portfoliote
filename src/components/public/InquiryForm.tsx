@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { InquiryCreateSchema } from "@/validators/cms.validator";
 import type { InquiryType } from "@/models/Inquiry";
+import { BUDGET_OPTIONS, CHAT_PREFILL_EVENT, CHAT_PREFILL_KEY } from "@/lib/chat/shared";
 
 interface InquiryFormProps {
   defaultType?: InquiryType;
@@ -31,6 +32,30 @@ export function InquiryForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedMsg, setSubmittedMsg] = useState<string | null>(null);
+
+  // Chat assistant can fill (never submit) the form via sessionStorage + an event.
+  useEffect(() => {
+    function applyChatPrefill() {
+      const raw = sessionStorage.getItem(CHAT_PREFILL_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(CHAT_PREFILL_KEY);
+      try {
+        const data = JSON.parse(raw) as Record<string, unknown>;
+        if (typeof data.name === "string") setName(data.name);
+        if (typeof data.email === "string") setEmail(data.email);
+        if (typeof data.message === "string") setMessage(data.message);
+        if (typeof data.phone === "string") setPhone(data.phone);
+        if (typeof data.company === "string") setCompany(data.company);
+        if (BUDGET_OPTIONS.some((o) => o.value === data.budget)) setBudget(data.budget as string);
+        setSubmittedMsg(null);
+      } catch {
+        // ignore malformed prefill
+      }
+    }
+    applyChatPrefill();
+    window.addEventListener(CHAT_PREFILL_EVENT, applyChatPrefill);
+    return () => window.removeEventListener(CHAT_PREFILL_EVENT, applyChatPrefill);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -188,10 +213,11 @@ export function InquiryForm({
             className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-700 dark:bg-zinc-950"
           >
             <option value="">Select range</option>
-            <option value="Under $1,000">Under $1,000</option>
-            <option value="$1,000 - $3,000">$1,000 – $3,000</option>
-            <option value="$3,000 - $7,500">$3,000 – $7,500</option>
-            <option value="$7,500+">$7,500+</option>
+            {BUDGET_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
           </select>
         </div>
       </div>

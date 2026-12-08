@@ -9,6 +9,12 @@ interface HeroBackgroundVideoProps {
 
 const CROSSFADE_LEAD_SECONDS = 0.75;
 
+// Fade every edge (intersected, so corners blend too) instead of hard-cutting the video frame on the left/bottom.
+const HERO_MASK = [
+  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 7%, black 15%, black 52%, rgba(0,0,0,0.5) 76%, transparent 100%)",
+  "linear-gradient(to bottom, transparent 0%, black 12%, black 66%, rgba(0,0,0,0.5) 84%, transparent 100%)",
+].join(", ");
+
 export function HeroBackgroundVideo({
   src = "/hero-bg.mp4",
   poster = "/hero-bg.webp",
@@ -92,16 +98,11 @@ export function HeroBackgroundVideo({
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-x-clip">
       <div className="relative mx-auto flex h-full max-w-7xl items-start justify-start">
         <div
-          className="relative -top-10 h-[290px] w-[515px] shrink-0 mix-blend-multiply dark:mix-blend-normal sm:-top-12 sm:h-[420px] sm:w-[745px] lg:-top-14 lg:h-[520px] lg:w-[925px]"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to right, black 78%, transparent 100%), linear-gradient(to bottom, black 93%, transparent 100%)",
-            WebkitMaskComposite: "source-in",
-            maskImage:
-              "linear-gradient(to right, black 78%, transparent 100%), linear-gradient(to bottom, black 93%, transparent 100%)",
-            maskComposite: "intersect",
-          }}
+          className="relative -top-10 isolate h-[290px] w-[515px] shrink-0 sm:-top-12 sm:h-[420px] sm:w-[745px] lg:-top-14 lg:h-[520px] lg:w-[925px]"
+          style={{ WebkitMaskImage: HERO_MASK, WebkitMaskComposite: "source-in", maskImage: HERO_MASK, maskComposite: "intersect" }}
         >
+          {/* Solid page-colour backdrop: the video multiplies onto this instead of the site's moving mesh, so the robot stays in front of the pattern. */}
+          <div className="absolute inset-0 bg-[var(--background)]" />
           <video
             ref={videoARef}
             src={src}
@@ -116,7 +117,7 @@ export function HeroBackgroundVideo({
             }}
             onTimeUpdate={() => handleTimeUpdate(0)}
             onEnded={() => triggerSeamlessHandoff(0)}
-            className={`absolute inset-0 h-full w-full object-contain object-left-top transition-opacity duration-700 ease-in-out ${
+            className={`absolute inset-0 h-full w-full object-contain object-left-top mix-blend-multiply transition-opacity dark:mix-blend-normal duration-700 ease-in-out ${
               activeIndex === 0 ? "opacity-100 dark:opacity-45" : "opacity-0"
             }`}
           />
@@ -129,7 +130,7 @@ export function HeroBackgroundVideo({
             preload="none"
             onTimeUpdate={() => handleTimeUpdate(1)}
             onEnded={() => triggerSeamlessHandoff(1)}
-            className={`absolute inset-0 h-full w-full object-contain object-left-top transition-opacity duration-700 ease-in-out ${
+            className={`absolute inset-0 h-full w-full object-contain object-left-top mix-blend-multiply transition-opacity dark:mix-blend-normal duration-700 ease-in-out ${
               activeIndex === 1 ? "opacity-100 dark:opacity-45" : "opacity-0"
             }`}
           />

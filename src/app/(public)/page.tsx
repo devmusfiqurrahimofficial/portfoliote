@@ -190,7 +190,7 @@ export default async function HomePage() {
             {/* Portrait Column */}
             <ScrollReveal className="lg:col-span-5">
               <div className="group relative mx-auto max-w-sm">
-                <div className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-100 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_26px_60px_-14px_rgba(0,0,0,0.16)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.65)]">
+                <div className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-100 shadow-[0_14px_36px_-12px_rgba(0,0,0,0.09)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_44px_-14px_rgba(0,0,0,0.12)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-[0_14px_36px_-12px_rgba(0,0,0,0.5)]">
                   {settings.founderAvatar ? (
                     <div className="relative aspect-[4/4.5] w-full">
                       <Image

@@ -2,6 +2,8 @@ import { getCachedSiteSettings } from "@/services/public-data.service";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { WhatsAppIcon } from "@/components/public/WhatsAppIcon";
+import { ChatWidget } from "@/components/public/ChatWidget";
+import { MeshBackground } from "@/components/public/MeshBackground";
 import { resolveWhatsAppHref } from "@/lib/utils";
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
@@ -9,6 +11,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <MeshBackground />
       <SiteHeader
         brandName={settings.brandName}
         logoUrl={settings.logoUrl}
@@ -17,6 +20,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
       />
       <main className="flex-1">{children}</main>
       <SiteFooter settings={settings} />
+      <ChatWidget resumeUrl={settings.resumeUrl} />
       <a
         href={resolveWhatsAppHref(settings.whatsapp)}
         target="_blank"

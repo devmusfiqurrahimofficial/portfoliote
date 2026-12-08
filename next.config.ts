@@ -58,6 +58,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   serverExternalPackages: ["mongoose", "firebase-admin"],
+  // The chat route reads this file at runtime; ship it with the serverless function.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./src/lib/chat/site-knowledge.md"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
