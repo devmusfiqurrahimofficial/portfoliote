@@ -127,7 +127,7 @@ async function LearnContent({
         {courses.map((course, idx) => (
           <ScrollReveal key={course._id} delay={(idx % 3) * 80} className="flex">
             <article
-              className="card-elevated-interactive flex w-full flex-col rounded-2xl border border-indigo-200/50 bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              className="card-elevated-interactive flex w-full flex-col rounded-2xl border border-transparent bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
             >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold uppercase text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">

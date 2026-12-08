@@ -29,7 +29,7 @@ export function FaqAccordion({
         {valid.map((item, index) => (
           <details
             key={`${item.question}-${index}`}
-            className="card-elevated-interactive group rounded-xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:border-indigo-300 open:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:open:border-zinc-700"
+            className="card-elevated-interactive group rounded-xl border border-transparent bg-white p-5 transition-all duration-200 hover:border-transparent open:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:open:border-zinc-700"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-zinc-900 dark:text-zinc-100">
               <span>{item.question}</span>

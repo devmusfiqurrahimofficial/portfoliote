@@ -67,7 +67,7 @@ async function ContactContent({
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <ScrollReveal className="space-y-6 lg:col-span-5">
-          <div className="card-elevated rounded-2xl border border-indigo-200/50 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="card-elevated rounded-2xl border border-transparent bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
               Direct Contact Channels
             </h2>
@@ -130,7 +130,7 @@ async function ContactContent({
         </ScrollReveal>
 
         <ScrollReveal delay={100} className="lg:col-span-7">
-          <div className="card-elevated rounded-2xl border border-indigo-200/50 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-8">
+          <div className="card-elevated rounded-2xl border border-transparent bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-8">
             <h2 className="mb-5 text-xl font-bold text-zinc-900 dark:text-white">
               Project Scope &amp; Inquiry Form
             </h2>

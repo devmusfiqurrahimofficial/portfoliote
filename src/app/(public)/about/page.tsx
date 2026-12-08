@@ -51,7 +51,7 @@ export default async function AboutPage() {
       <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="animate-fade-up card-elevated rounded-3xl border border-transparent bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
           {settings.founderAvatar ? (
             <Image
@@ -104,7 +104,7 @@ export default async function AboutPage() {
             {settings.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-zinc-50/70 p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white dark:border-zinc-800 dark:bg-zinc-950"
+                className="card-elevated-interactive rounded-2xl border border-transparent bg-zinc-50/70 p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent hover:bg-white dark:border-zinc-800 dark:bg-zinc-950"
               >
                 <p className="text-2xl font-extrabold text-zinc-900 dark:text-white">
                   {stat.value}
@@ -119,7 +119,7 @@ export default async function AboutPage() {
 
       <ScrollReveal>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <section className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900">
+          <section className="card-elevated-interactive rounded-2xl border border-transparent bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900 dark:text-white">
               <Globe2 className="h-5 w-5 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
               <span>Global Coverage &amp; Location</span>
@@ -143,7 +143,7 @@ export default async function AboutPage() {
             </div>
           </section>
 
-          <section className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900">
+          <section className="card-elevated-interactive rounded-2xl border border-transparent bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">Core Capabilities</h2>
             <ul className="mt-3 space-y-2.5 text-sm text-zinc-600 dark:text-zinc-300">
               {services.map((s) => (

@@ -75,7 +75,7 @@ async function ProjectDetailContent({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-transparent bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             {project.category}
@@ -93,7 +93,7 @@ async function ProjectDetailContent({
         <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">{project.summary}</p>
 
         {project.thumbnail && (
-          <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-transparent dark:border-slate-800">
             <Image
               src={project.thumbnail}
               alt={project.title}
@@ -154,7 +154,7 @@ async function ProjectDetailContent({
         {(project.challenge || project.solution) && (
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {project.challenge && (
-              <section className="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+              <section className="rounded-2xl border border-transparent p-6 dark:border-slate-800">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                   Engineering Challenge
                 </h2>
@@ -164,7 +164,7 @@ async function ProjectDetailContent({
               </section>
             )}
             {project.solution && (
-              <section className="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+              <section className="rounded-2xl border border-transparent p-6 dark:border-slate-800">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                   Architecture &amp; Solution
                 </h2>
@@ -206,7 +206,7 @@ async function ProjectDetailContent({
               <Link
                 key={item._id}
                 href={`/portfolio/${item.slug}`}
-                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
+                className="card-elevated-interactive rounded-2xl border border-transparent bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900"
               >
                 <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                   {item.category}

@@ -74,7 +74,7 @@ async function ServiceDetailContent({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-transparent bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
           Agency Service
         </span>
@@ -166,7 +166,7 @@ async function ServiceDetailContent({
               <Link
                 key={item._id}
                 href={`/services/${item.slug}`}
-                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
+                className="card-elevated-interactive rounded-2xl border border-transparent bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900"
               >
                 <h3 className="font-bold text-zinc-900 dark:text-white">{item.title}</h3>
                 <p className="mt-2 text-sm font-semibold text-zinc-600 dark:text-zinc-300">

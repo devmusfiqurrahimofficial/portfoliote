@@ -74,7 +74,7 @@ async function PackageDetailContent({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="animate-fade-up card-elevated rounded-3xl border border-indigo-200/50 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="animate-fade-up card-elevated rounded-3xl border border-transparent bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
         <span className="inline-flex rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
           {pkg.category}
         </span>
@@ -146,7 +146,7 @@ async function PackageDetailContent({
               <Link
                 key={item._id}
                 href={`/web-development/${item.slug}`}
-                className="card-elevated-interactive rounded-2xl border border-indigo-200/50 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
+                className="card-elevated-interactive rounded-2xl border border-transparent bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900"
               >
                 <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">{item.category}</p>
                 <h3 className="mt-1 font-bold text-zinc-900 dark:text-white">{item.title}</h3>

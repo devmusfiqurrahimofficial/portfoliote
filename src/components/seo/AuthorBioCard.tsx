@@ -28,7 +28,7 @@ export function AuthorBioCard({
   return (
     <aside
       aria-label="Author credentials"
-      className="card-elevated-interactive mt-10 flex flex-col gap-4 rounded-2xl border border-indigo-200/50 bg-white p-6 transition-all duration-200 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center"
+      className="card-elevated-interactive mt-10 flex flex-col gap-4 rounded-2xl border border-transparent bg-white p-6 transition-all duration-200 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center"
     >
       {settings.founderAvatar ? (
         <Image

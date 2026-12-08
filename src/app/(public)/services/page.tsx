@@ -51,7 +51,7 @@ export default async function ServicesPage() {
         {services.map((service, idx) => (
           <ScrollReveal key={service._id} delay={(idx % 3) * 80} className="flex">
             <article
-              className="card-elevated-interactive flex w-full flex-col rounded-2xl border border-indigo-200/50 bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              className="card-elevated-interactive flex w-full flex-col rounded-2xl border border-transparent bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
             >
             <div className="flex items-center justify-between">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">

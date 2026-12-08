@@ -27,7 +27,7 @@ export function InsightCard({
 
   return (
     <article
-      className={`card-elevated-interactive group flex flex-col overflow-hidden rounded-2xl border border-indigo-200/50 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 ${className}`}
+      className={`card-elevated-interactive group flex flex-col overflow-hidden rounded-2xl border border-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 ${className}`}
     >
       <Link
         href={`/posts/${post.slug}`}

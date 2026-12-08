@@ -92,7 +92,7 @@ async function PackagesContent({
               className={`card-elevated-interactive flex w-full flex-col rounded-2xl border p-7 transition-all duration-200 hover:-translate-y-1 ${
               pkg.isPopular
                 ? "border-indigo-600/80 bg-white ring-1 ring-indigo-600/20 dark:border-indigo-400/70 dark:bg-zinc-900 dark:ring-indigo-400/20"
-                : "border-indigo-200/50 bg-white hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
+                : "border-transparent bg-white hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -158,7 +158,7 @@ async function PackagesContent({
             >
               Package Comparison Matrix
             </h2>
-            <div className="card-elevated overflow-x-auto rounded-2xl border border-indigo-200/50 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="card-elevated overflow-x-auto rounded-2xl border border-transparent bg-white dark:border-zinc-800 dark:bg-zinc-900">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                 <tr>

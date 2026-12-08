@@ -182,7 +182,7 @@ async function PostDetailContent({
           </header>
 
           {post.coverImage && (
-            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-transparent dark:border-slate-800">
               <Image
                 src={post.coverImage}
                 alt={post.title}
@@ -202,7 +202,7 @@ async function PostDetailContent({
 
           <div
             id="article-body"
-            className="card-elevated mt-8 scroll-mt-24 rounded-3xl border border-indigo-200/50 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10"
+            className="card-elevated mt-8 scroll-mt-24 rounded-3xl border border-transparent bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10"
           >
             <MarkdownRenderer content={post.content} />
 
@@ -237,7 +237,7 @@ async function PostDetailContent({
           <TableOfContents headings={tocHeadings} title="What's on the page" />
 
           {relatedSidebar.length > 0 && (
-            <section className="card-elevated rounded-2xl border border-indigo-200/50 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <section className="card-elevated rounded-2xl border border-transparent bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
                 Related insights
               </h2>

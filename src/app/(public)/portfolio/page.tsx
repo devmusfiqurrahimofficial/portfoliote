@@ -89,7 +89,7 @@ async function PortfolioContent({
         {filtered.map((project, idx) => (
           <ScrollReveal key={project._id} delay={(idx % 3) * 80} className="flex">
             <article
-              className="card-elevated-interactive flex w-full flex-col overflow-hidden rounded-2xl border border-indigo-200/50 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              className="card-elevated-interactive flex w-full flex-col overflow-hidden rounded-2xl border border-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-transparent dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
             >
             <div className="relative h-48 w-full bg-zinc-100 dark:bg-zinc-800">
               {project.thumbnail ? (
@@ -179,7 +179,7 @@ async function PortfolioContent({
         </p>
       )}
 
-      <div className="mt-14 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center dark:border-slate-800 dark:bg-slate-900/60">
+      <div className="mt-14 rounded-2xl border border-transparent bg-slate-50 p-8 text-center dark:border-slate-800 dark:bg-slate-900/60">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
           Want Similar Results for Your Brand?
         </h2>

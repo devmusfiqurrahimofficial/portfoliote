@@ -76,7 +76,7 @@ export function TableOfContents({
   return (
     <nav
       aria-label={title}
-      className="card-elevated rounded-2xl border border-indigo-200/50 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
+      className="card-elevated rounded-2xl border border-transparent bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
     >
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
         <ListTree className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
