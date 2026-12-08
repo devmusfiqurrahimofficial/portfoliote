@@ -15,8 +15,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedSiteSettings();
   return buildMetadata({
     settings,
-    title: `About ${settings.brandName} & ${settings.founderName}`,
-    description: settings.founderBio || settings.geoSeo.description,
+    // e.g. "About Musfiqur Rahim | MERN Stack Developer in Dhaka" (brand and founder are the same name here).
+    title: [
+      `About ${settings.founderName || settings.brandName}`,
+      [settings.founderTitle, settings.geoSeo.geoTarget.city].filter(Boolean).join(" in "),
+    ]
+      .filter(Boolean)
+      .join(" | "),
+    // The bio is ~600 chars; Google shows ~155, so use the short SEO description written for search snippets.
+    description: settings.geoSeo.description || settings.tagline,
     path: "/about",
   });
 }
