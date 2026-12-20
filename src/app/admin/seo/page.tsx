@@ -354,6 +354,46 @@ export default function AdminSeoCenterPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
+          {/* LocalBusiness address and pin; must match Google Business Profile and Bing Places exactly. */}
+          <div>
+            <label className="block text-xs font-semibold">Postal Code</label>
+            <input
+              type="text"
+              value={geo.geoTarget.postalCode}
+              onChange={(e) =>
+                setGeo({ geoTarget: { ...geo.geoTarget, postalCode: e.target.value } })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold">Latitude</label>
+            <input
+              type="number"
+              step="any"
+              min={-90}
+              max={90}
+              value={geo.geoTarget.latitude}
+              onChange={(e) =>
+                setGeo({ geoTarget: { ...geo.geoTarget, latitude: Number(e.target.value) } })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold">Longitude</label>
+            <input
+              type="number"
+              step="any"
+              min={-180}
+              max={180}
+              value={geo.geoTarget.longitude}
+              onChange={(e) =>
+                setGeo({ geoTarget: { ...geo.geoTarget, longitude: Number(e.target.value) } })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            />
+          </div>
           <div>
             <label className="block text-xs font-semibold">Google Site Verification Token</label>
             <input
