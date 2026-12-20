@@ -115,11 +115,12 @@ export function buildMetadata({
       },
     },
     robots: {
+      // noindex keeps a page out of results; its links should still pass to the rest of the site.
       index: !noIndex,
-      follow: !noIndex,
+      follow: true,
       googleBot: {
         index: !noIndex,
-        follow: !noIndex,
+        follow: true,
         "max-snippet": -1,
         "max-image-preview": "large",
         "max-video-preview": -1,
