@@ -24,6 +24,18 @@ function resolveAbsoluteUrl(baseUrl: string, value: string): string {
   return `${baseUrl}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
+/** Canonical URL for a page: the CMS override if set, else baseUrl + path. Shared with sitemap.ts so both always agree. */
+export function resolveCanonicalUrl(baseUrl: string, path: string, seo?: Partial<SeoMetaData>): string {
+  const base = normalizeBaseUrl(baseUrl);
+  const override = seo?.canonicalUrl?.trim();
+  return override ? resolveAbsoluteUrl(base, override) : resolveAbsoluteUrl(base, path);
+}
+
+/** A page belongs in the sitemap only if it is indexable and canonical to itself. */
+export function isSitemapEntry(baseUrl: string, path: string, seo?: Partial<SeoMetaData>): boolean {
+  return !seo?.noIndex && resolveCanonicalUrl(baseUrl, path, seo) === resolveCanonicalUrl(baseUrl, path);
+}
+
 export function buildMetadata({
   settings,
   title,
@@ -49,9 +61,7 @@ export function buildMetadata({
     settings.geoSeo.description ||
     settings.tagline;
 
-  const canonical = seo?.canonicalUrl?.trim()
-    ? resolveAbsoluteUrl(baseUrl, seo.canonicalUrl.trim())
-    : resolveAbsoluteUrl(baseUrl, path);
+  const canonical = resolveCanonicalUrl(baseUrl, path, seo);
 
   const ogImagePath =
     seo?.ogImage?.trim() ||
