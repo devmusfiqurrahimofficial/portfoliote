@@ -174,7 +174,7 @@ export default async function HomePage() {
           {/* Answer-First GEO Summary */}
           <div className="animate-fade-up animate-delay-400 mx-auto mt-10 max-w-4xl">
             <TldrBox
-              label="Why Brands Choose Us"
+              label="Why Clients Work With Me"
               summary={settings.geoSeo.llmsTxtCustomIntro || settings.geoSeo.description}
             />
           </div>

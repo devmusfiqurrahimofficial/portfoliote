@@ -141,8 +141,8 @@ const GeoTargetSchema = new Schema<GeoTarget>(
 const GeoSeoSchema = new Schema<GeoSeoConfig>(
   {
     siteUrl: { type: String, default: "http://localhost:3000", trim: true },
-    brandName: { type: String, default: "Towhid Digital Agency", trim: true },
-    legalName: { type: String, default: "Towhid Digital Studio LLC", trim: true },
+    brandName: { type: String, default: "Musfiqur Rahim", trim: true },
+    legalName: { type: String, default: "Musfiqur Rahim", trim: true },
     founderName: { type: String, default: "Musfiqur Rahim", trim: true },
     jobTitle: { type: String, default: "MERN Stack Developer", trim: true },
     description: { type: String, default: "", trim: true },

@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedSiteSettings();
   return buildMetadata({
     settings,
-    title: "Agency Services",
+    title: "Web Development, AI & SEO Services",
     description:
       "Specialized Next.js engineering, MongoDB architecture, Technical SEO & GEO optimization, and conversion UI/UX services.",
     path: "/services",
@@ -39,7 +39,7 @@ export default async function ServicesPage() {
 
       <header className="animate-fade-up max-w-3xl">
         <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-          Specialized Agency Services
+          Web Development, AI &amp; SEO Services
         </h1>
         <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
           Targeted engineering and SEO/GEO retainers designed to upgrade speed, search authority,

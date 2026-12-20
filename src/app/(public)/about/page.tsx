@@ -96,7 +96,7 @@ export default async function AboutPage() {
 
         <div className="mt-6">
           <TldrBox
-            label="Agency Mission & Credentials"
+            label="Mission & Credentials"
             summary={settings.geoSeo.llmsTxtCustomIntro || settings.geoSeo.description}
           />
         </div>

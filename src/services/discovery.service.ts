@@ -65,16 +65,16 @@ export async function generateLlmsSummaryText(): Promise<string> {
     `> ${settings.geoSeo.llmsTxtCustomIntro || settings.geoSeo.description || settings.tagline}`,
     "",
     `- Website: ${baseUrl}`,
-    `- Founder & Principal Architect: ${settings.founderName} (${settings.founderTitle})`,
+    `- Developer: ${settings.founderName} (${settings.founderTitle})`,
     `- Contact Email: ${settings.email}`,
     `- Location & Service Areas: ${settings.geoSeo.geoTarget.city}, ${settings.geoSeo.geoTarget.country} | Serving ${settings.geoSeo.geoTarget.serviceAreas.join(", ")}`,
     `- Full Context Version: ${baseUrl}/llms-full.txt`,
     "",
     "## Core Pages",
-    `- [Home](${baseUrl}/): Agency overview, trust metrics, and featured work`,
+    `- [Home](${baseUrl}/): Who Musfiqur Rahim is, services, prices and featured work`,
     `- [Web Development Packages](${baseUrl}/web-development): Transparent fixed-scope packages`,
     `- [Managed Hosting Plans](${baseUrl}/hosting-plans): High-speed NVMe cloud hosting`,
-    `- [Agency Services](${baseUrl}/services): Technical SEO/GEO, Next.js engineering, UI/UX`,
+    `- [Services](${baseUrl}/services): Technical SEO/GEO, Next.js engineering, UI/UX`,
     `- [Portfolio Case Studies](${baseUrl}/portfolio): Production client deployments`,
     `- [Learning Center](${baseUrl}/learn): Courses, tutorials, and live workshops`,
     `- [Insights & Engineering Blog](${baseUrl}/posts): Guides on Next.js, MongoDB, and GEO`,
@@ -167,7 +167,7 @@ export async function generateLlmsFullText(): Promise<string> {
   ];
 
   if (services.length > 0) {
-    lines.push("## Agency Services (Detailed)");
+    lines.push("## Services (Detailed)");
     for (const s of services) {
       lines.push(`### ${s.title}`);
       lines.push(`- URL: ${baseUrl}/services/${s.slug}`);
