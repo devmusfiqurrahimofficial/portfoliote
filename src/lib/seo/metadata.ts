@@ -66,11 +66,6 @@ export function buildMetadata({
 
   const noIndex = Boolean(seo?.noIndex);
 
-  const verificationOther: Record<string, string> = {};
-  if (settings.geoSeo.bingSiteVerification) {
-    verificationOther["msvalidate.01"] = settings.geoSeo.bingSiteVerification;
-  }
-
   const faviconHref = settings.faviconUrl?.trim() || "/favicon.ico";
 
   return {
@@ -100,16 +95,6 @@ export function buildMetadata({
         "max-video-preview": -1,
       },
     },
-    ...(settings.geoSeo.googleSiteVerification || settings.geoSeo.bingSiteVerification
-      ? {
-          verification: {
-            ...(settings.geoSeo.googleSiteVerification
-              ? { google: settings.geoSeo.googleSiteVerification }
-              : {}),
-            ...(Object.keys(verificationOther).length > 0 ? { other: verificationOther } : {}),
-          },
-        }
-      : {}),
     openGraph: {
       type: ogType,
       url: canonical,

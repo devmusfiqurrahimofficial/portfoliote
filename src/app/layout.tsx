@@ -5,6 +5,7 @@ import { getCachedSiteSettings } from "@/services/public-data.service";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { buildGlobalKnowledgeGraph } from "@/lib/seo/json-ld";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getOptionalEnv } from "@/lib/env";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,12 +21,23 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedSiteSettings();
-  return buildMetadata({
-    settings,
-    title: `${settings.brandName} — ${settings.tagline}`,
-    description: settings.geoSeo.description || settings.tagline,
-    path: "/",
-  });
+  // Env var wins, admin setting is the fallback; empty values emit no tag. Pages inherit this key.
+  const google = getOptionalEnv("GOOGLE_SITE_VERIFICATION", settings.geoSeo.googleSiteVerification);
+  const bing = getOptionalEnv("BING_SITE_VERIFICATION", settings.geoSeo.bingSiteVerification);
+  const yandex = getOptionalEnv("YANDEX_VERIFICATION");
+  return {
+    ...buildMetadata({
+      settings,
+      title: `${settings.brandName} — ${settings.tagline}`,
+      description: settings.geoSeo.description || settings.tagline,
+      path: "/",
+    }),
+    verification: {
+      ...(google ? { google } : {}),
+      ...(yandex ? { yandex } : {}),
+      ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+    },
+  };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
