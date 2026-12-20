@@ -22,6 +22,12 @@ const STATIC_EXT_REGEX = /\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // 0. IndexNow key file, served at /<INDEXNOW_KEY>.txt so the key stays in an env var.
+  const indexNowKey = process.env.INDEXNOW_KEY?.trim();
+  if (indexNowKey && pathname === `/${indexNowKey}.txt`) {
+    return new NextResponse(indexNowKey, { headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+
   // 1. Protect /api/admin/* with strict Admin RBAC
   if (pathname.startsWith("/api/admin")) {
     const token = request.cookies.get(ACCESS_COOKIE_NAME)?.value;

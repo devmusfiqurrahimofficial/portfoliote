@@ -1,4 +1,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import { after } from "next/server";
+import { getSiteUrl } from "@/lib/env";
+import { indexNowUrls, submitToIndexNow } from "@/lib/seo/indexnow";
 import { invalidateRedirectCache } from "@/lib/seo/redirect-cache";
 import { invalidateSlugCache } from "@/lib/seo/slug-cache";
 
@@ -31,4 +34,14 @@ export function revalidateCmsTags(...tags: string[]): void {
   if (uniqueTags.has(CACHE_TAGS.redirects)) {
     invalidateRedirectCache();
   }
+}
+
+/**
+ * revalidateCmsTags for an admin content change, plus an IndexNow ping for the public URLs it touched.
+ * The ping runs after the response and never fails the save (see submitToIndexNow).
+ */
+export function revalidateCmsContent(tag: string, slugs: string[] = []): void {
+  revalidateCmsTags(tag);
+  const urls = indexNowUrls(getSiteUrl(), tag, slugs);
+  if (urls.length > 0) after(() => submitToIndexNow(urls));
 }

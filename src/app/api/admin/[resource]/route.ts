@@ -7,7 +7,7 @@ import {
   withApiHandler,
 } from "@/lib/api/handler";
 import { getAdminResourceConfig } from "@/lib/api/admin-resource-registry";
-import { revalidateCmsTags } from "@/lib/cache/tags";
+import { revalidateCmsContent } from "@/lib/cache/tags";
 import { dbConnect } from "@/lib/db/connect";
 import { serializeDoc } from "@/lib/db/serialize";
 
@@ -66,7 +66,7 @@ export const POST = withApiHandler<{ params: Promise<{ resource: string }> }>(
     await dbConnect();
     const created = await config.model.create(payload);
 
-    revalidateCmsTags(config.cacheTag);
+    revalidateCmsContent(config.cacheTag, [String(created.get("slug") ?? "")]);
     return jsonOk(serializeDoc(created.toObject()), { status: 201 });
   }
 );

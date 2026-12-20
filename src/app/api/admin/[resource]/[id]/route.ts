@@ -9,7 +9,7 @@ import {
   withApiHandler,
 } from "@/lib/api/handler";
 import { getAdminResourceConfig } from "@/lib/api/admin-resource-registry";
-import { revalidateCmsTags } from "@/lib/cache/tags";
+import { revalidateCmsContent } from "@/lib/cache/tags";
 import { dbConnect } from "@/lib/db/connect";
 import { serializeDoc } from "@/lib/db/serialize";
 
@@ -63,7 +63,8 @@ export const PATCH = withApiHandler<{ params: Promise<{ resource: string; id: st
       throw new NotFoundError("Record not found.");
     }
 
-    revalidateCmsTags(config.cacheTag);
+    // shortcut: a slug rename pings only the new URL; the old one drops out when crawlers see its 404.
+    revalidateCmsContent(config.cacheTag, [String((updated as { slug?: unknown }).slug ?? "")]);
     return jsonOk(serializeDoc(updated));
   }
 );
@@ -88,7 +89,7 @@ export const DELETE = withApiHandler<{ params: Promise<{ resource: string; id: s
       throw new NotFoundError("Record not found.");
     }
 
-    revalidateCmsTags(config.cacheTag);
+    revalidateCmsContent(config.cacheTag, [String((deleted as { slug?: unknown }).slug ?? "")]);
     return jsonOk({ deleted: true, id });
   }
 );

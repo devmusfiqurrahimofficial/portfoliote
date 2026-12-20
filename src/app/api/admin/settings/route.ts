@@ -4,7 +4,7 @@ import {
   requireAdminApi,
   withApiHandler,
 } from "@/lib/api/handler";
-import { CACHE_TAGS, revalidateCmsTags } from "@/lib/cache/tags";
+import { CACHE_TAGS, revalidateCmsContent } from "@/lib/cache/tags";
 import { dbConnect } from "@/lib/db/connect";
 import { serializeDoc } from "@/lib/db/serialize";
 import { SiteSettingsModel } from "@/models";
@@ -32,6 +32,6 @@ export const PUT = withApiHandler(async (request) => {
     { upsert: true, returnDocument: "after" }
   );
 
-  revalidateCmsTags(CACHE_TAGS.settings);
+  revalidateCmsContent(CACHE_TAGS.settings);
   return jsonOk(serializeDoc(updated));
 });
