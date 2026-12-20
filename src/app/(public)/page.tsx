@@ -106,7 +106,7 @@ export default async function HomePage() {
     <div>
       {/* Hero Section */}
       <section className="relative overflow-x-clip border-b border-zinc-200/80 bg-transparent py-16 dark:border-zinc-800 dark:bg-zinc-950/20 sm:py-24">
-        <HeroBackgroundVideo src="/hero-bg.mp4" poster={settings.heroImage || "/hero-poster.png"} />
+        <HeroBackgroundVideo src="/hero-bg.mp4" webmSrc="/hero-bg.webm" poster={settings.heroImage || "/hero-poster.png"} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
