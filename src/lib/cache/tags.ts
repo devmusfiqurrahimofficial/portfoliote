@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { invalidateRedirectCache } from "@/lib/seo/redirect-cache";
+import { invalidateSlugCache } from "@/lib/seo/slug-cache";
 
 export const CACHE_TAGS = {
   settings: "site-settings",
@@ -26,6 +27,7 @@ export function revalidateCmsTags(...tags: string[]): void {
   }
   revalidatePath("/", "layout");
   revalidatePath("/favicon.ico");
+  invalidateSlugCache();
   if (uniqueTags.has(CACHE_TAGS.redirects)) {
     invalidateRedirectCache();
   }

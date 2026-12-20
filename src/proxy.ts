@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE_NAME, verifyAccessToken } from "@/lib/auth/jwt";
 import { lookupActiveRedirect } from "@/lib/seo/redirect-cache";
+import { isKnownDetailPath } from "@/lib/seo/slug-cache";
 
 const SKIP_REDIRECT_PREFIXES = [
   "/api",
@@ -80,6 +81,11 @@ export async function proxy(request: NextRequest) {
         ? new URL(matched.toPath)
         : new URL(matched.toPath, request.url);
       return NextResponse.redirect(destination, { status: matched.statusCode });
+    }
+
+    // 4. Unknown CMS slugs: rewrite to an unmatched path so the not-found page is sent with a real 404.
+    if (!(await isKnownDetailPath(pathname))) {
+      return NextResponse.rewrite(new URL("/__not-found", request.url));
     }
   }
 
