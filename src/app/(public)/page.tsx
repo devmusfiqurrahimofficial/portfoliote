@@ -198,7 +198,7 @@ export default async function HomePage() {
                         src={settings.founderAvatar}
                         alt={settings.founderName || settings.brandName}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 384px"
+                        sizes="(max-width: 416px) 100vw, 384px"
                         className="object-cover transition duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
