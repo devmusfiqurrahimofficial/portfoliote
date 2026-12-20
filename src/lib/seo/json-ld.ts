@@ -71,6 +71,29 @@ export function getEntityIds(settings: ISiteSettings) {
   };
 }
 
+// Skills the site itself claims (hero badge, services); keeps Person.knowsAbout factual.
+const KNOWS_ABOUT = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "MongoDB",
+  "MERN stack",
+  "TypeScript",
+  "E-commerce development",
+  "AI chatbots",
+  "Technical SEO",
+  "Generative Engine Optimization",
+];
+
+function buildAreaServed(settings: ISiteSettings) {
+  return settings.geoSeo.geoTarget.serviceAreas.map((area) =>
+    cleanObject({
+      "@type": area.toLowerCase() === "worldwide" ? "Place" : "Country",
+      name: area,
+    })
+  );
+}
+
 export function buildGlobalKnowledgeGraph(settings: ISiteSettings): JsonObject {
   const { baseUrl, organizationId, personId, websiteId } = getEntityIds(settings);
   const geo = settings.geoSeo;
@@ -92,12 +115,17 @@ export function buildGlobalKnowledgeGraph(settings: ISiteSettings): JsonObject {
     ])
   ).filter(Boolean);
 
-  const areaServed = target.serviceAreas.map((area) =>
-    cleanObject({
-      "@type": area.toLowerCase() === "worldwide" ? "Place" : "Country",
-      name: area,
-    })
-  );
+  const areaServed = buildAreaServed(settings);
+  const address = target.city
+    ? cleanObject({
+        "@type": "PostalAddress",
+        streetAddress: settings.address,
+        addressLocality: target.city,
+        addressRegion: target.region,
+        postalCode: target.postalCode,
+        addressCountry: target.country,
+      })
+    : undefined;
 
   const organization = cleanObject({
     "@type": ["ProfessionalService", "Organization"],
@@ -112,16 +140,7 @@ export function buildGlobalKnowledgeGraph(settings: ISiteSettings): JsonObject {
     telephone: settings.phone,
     founder: cleanObject({ "@id": personId }),
     sameAs,
-    address: target.city
-      ? cleanObject({
-          "@type": "PostalAddress",
-          streetAddress: settings.address,
-          addressLocality: target.city,
-          addressRegion: target.region,
-          postalCode: target.postalCode,
-          addressCountry: target.country,
-        })
-      : undefined,
+    address,
     geo:
       target.latitude || target.longitude
         ? cleanObject({
@@ -140,6 +159,9 @@ export function buildGlobalKnowledgeGraph(settings: ISiteSettings): JsonObject {
     jobTitle: geo.jobTitle || settings.founderTitle,
     description: settings.founderBio,
     url: `${baseUrl}/about`,
+    image: settings.founderAvatar ? toAbsoluteUrl(baseUrl, settings.founderAvatar) : undefined,
+    address,
+    knowsAbout: KNOWS_ABOUT,
     sameAs,
     worksFor: cleanObject({ "@id": organizationId }),
   });
@@ -213,6 +235,7 @@ export function buildPackageJsonLd(settings: ISiteSettings, pkg: IPackage): Json
     description: pkg.seo?.metaDescription || pkg.seo?.tldrSummary || pkg.subtitle,
     url,
     provider: { "@id": organizationId },
+    areaServed: buildAreaServed(settings),
     offers: {
       "@type": "Offer",
       url,
@@ -247,6 +270,7 @@ export function buildHostingPlanJsonLd(
       `${plan.specs.cpu}, ${plan.specs.ram}, ${plan.specs.disk}, ${plan.specs.bandwidth}`,
     url,
     provider: { "@id": organizationId },
+    areaServed: buildAreaServed(settings),
     offers: {
       "@type": "Offer",
       url,
@@ -274,6 +298,7 @@ export function buildServiceJsonLd(settings: ISiteSettings, service: IService): 
     description: service.seo?.metaDescription || service.summary,
     url,
     provider: { "@id": organizationId },
+    areaServed: buildAreaServed(settings),
     offers: {
       "@type": "Offer",
       url,
@@ -301,6 +326,7 @@ export function buildProjectJsonLd(settings: ISiteSettings, project: IProject): 
     sameAs: project.liveUrl || undefined,
     image: project.thumbnail ? toAbsoluteUrl(baseUrl, project.thumbnail) : undefined,
     keywords: project.techStack.join(", "),
+    dateModified: project.updatedAt ? new Date(project.updatedAt).toISOString() : undefined,
     creator: { "@id": organizationId },
     author: { "@id": personId },
   });
