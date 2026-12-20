@@ -1,0 +1,10 @@
+{
+  "name": "Musfiqur Rahim — MERN & Next.js Developer",
+  "short_name": "Musfiqur Rahim",
+  "description": "MERN stack developer in Dhaka building fast websites, online stores and AI chatbots.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef2ff",
+  "theme_color": "#4f46e5",
+  "icons": [{ "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }]
+}
