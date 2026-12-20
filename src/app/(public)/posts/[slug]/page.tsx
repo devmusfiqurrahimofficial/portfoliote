@@ -185,7 +185,7 @@ async function PostDetailContent({
             <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-transparent dark:border-slate-800">
               <Image
                 src={post.coverImage}
-                alt={post.title}
+                alt={post.coverImageAlt || post.title}
                 fill
                 preload
                 sizes="(max-width: 1024px) 100vw, 840px"
@@ -252,7 +252,7 @@ async function PostDetailContent({
                       {item.coverImage ? (
                         <Image
                           src={item.coverImage}
-                          alt={item.title}
+                          alt={item.coverImageAlt || item.title}
                           fill
                           sizes="80px"
                           className="object-cover transition duration-300 group-hover:scale-105"

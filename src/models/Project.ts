@@ -11,6 +11,7 @@ export interface IProject {
   liveUrl: string;
   repoUrl: string;
   thumbnail: string;
+  thumbnailAlt: string;
   gallery: string[];
   summary: string;
   challenge: string;
@@ -34,6 +35,7 @@ const ProjectSchema = new Schema<IProject>(
     liveUrl: { type: String, default: "", trim: true },
     repoUrl: { type: String, default: "", trim: true },
     thumbnail: { type: String, default: "", trim: true },
+    thumbnailAlt: { type: String, default: "", trim: true },
     gallery: { type: [String], default: [] },
     summary: { type: String, default: "", trim: true },
     challenge: { type: String, default: "", trim: true },

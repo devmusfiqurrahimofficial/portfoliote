@@ -13,6 +13,9 @@ interface ImageUploadFieldProps {
   helperText?: string;
   previewDark?: boolean;
   className?: string;
+  /** With onAltChange: shows an alt text input that is required while an image is set. */
+  alt?: string;
+  onAltChange?: (nextAlt: string) => void;
 }
 
 export function ImageUploadField({
@@ -22,8 +25,11 @@ export function ImageUploadField({
   helperText = "Import PNG, JPG, WebP, AVIF, GIF, or ICO (max 8 MB).",
   previewDark = false,
   className = "",
+  alt = "",
+  onAltChange,
 }: ImageUploadFieldProps) {
   const inputId = useId();
+  const altId = useId();
   const { notify } = useToast();
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -135,6 +141,24 @@ export function ImageUploadField({
           </span>
           <span className="text-[11px] text-slate-500">{helperText}</span>
         </label>
+      )}
+
+      {value && onAltChange && (
+        <div className="mt-2">
+          <label htmlFor={altId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+            Alt text *
+          </label>
+          <input
+            id={altId}
+            type="text"
+            required
+            maxLength={200}
+            value={alt}
+            onChange={(e) => onAltChange(e.target.value)}
+            placeholder="Describe what the image shows, e.g. Dreekk CRM dashboard on a laptop"
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+          />
+        </div>
       )}
     </div>
   );

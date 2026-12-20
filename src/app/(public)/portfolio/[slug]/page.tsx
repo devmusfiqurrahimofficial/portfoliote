@@ -96,7 +96,7 @@ async function ProjectDetailContent({
           <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-transparent dark:border-slate-800">
             <Image
               src={project.thumbnail}
-              alt={project.title}
+              alt={project.thumbnailAlt || project.title}
               fill
               preload
               sizes="(max-width: 1024px) 100vw, 960px"

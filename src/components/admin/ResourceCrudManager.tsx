@@ -30,6 +30,8 @@ export interface FieldDefinition {
   placeholder?: string;
   options?: { label: string; value: string }[];
   colSpan2?: boolean;
+  /** For type "image": field holding the alt text, which becomes required once an image is set. */
+  altField?: string;
 }
 
 interface ResourceCrudManagerProps {
@@ -408,6 +410,13 @@ export function ResourceCrudManager({
                       onChange={(nextUrl) =>
                         setFormState((prev) => setNestedValue(prev, field.name, nextUrl))
                       }
+                      {...(field.altField
+                        ? {
+                            alt: String(getNestedValue(formState, field.altField) ?? ""),
+                            onAltChange: (nextAlt: string) =>
+                              setFormState((prev) => setNestedValue(prev, field.altField!, nextAlt)),
+                          }
+                        : {})}
                       className={wrapperClass}
                     />
                   );

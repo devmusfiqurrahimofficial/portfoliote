@@ -9,6 +9,7 @@ export interface IPost {
   excerpt: string;
   content: string;
   coverImage: string;
+  coverImageAlt: string;
   category: string;
   tags: string[];
   authorName: string;
@@ -30,6 +31,7 @@ const PostSchema = new Schema<IPost>(
     excerpt: { type: String, default: "", trim: true },
     content: { type: String, required: true },
     coverImage: { type: String, default: "", trim: true },
+    coverImageAlt: { type: String, default: "", trim: true },
     category: { type: String, default: "Engineering", trim: true },
     tags: { type: [String], default: [] },
     authorName: { type: String, default: "Towhidul Islam", trim: true },

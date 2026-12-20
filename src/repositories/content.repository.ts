@@ -115,7 +115,7 @@ export async function findPublishedProjects(options?: {
   }
   const query = ProjectModel.find(filter)
     .select(
-      `slug title category clientName liveUrl thumbnail summary impactMetrics techStack isFeatured sortOrder updatedAt ${LIST_SEO_SELECT}`
+      `slug title category clientName liveUrl thumbnail thumbnailAlt summary impactMetrics techStack isFeatured sortOrder updatedAt ${LIST_SEO_SELECT}`
     )
     .sort({ sortOrder: 1, createdAt: -1 });
   if (options?.limit) {
@@ -152,7 +152,7 @@ export async function findPublishedPosts(options?: {
   const [docs, total] = await Promise.all([
     PostModel.find(filter)
       .select(
-        `slug title excerpt coverImage category tags authorName authorRole readingTimeMinutes views isFeatured publishedAt updatedAt ${LIST_SEO_SELECT}`
+        `slug title excerpt coverImage coverImageAlt category tags authorName authorRole readingTimeMinutes views isFeatured publishedAt updatedAt ${LIST_SEO_SELECT}`
       )
       .sort({ publishedAt: -1, createdAt: -1 })
       .skip(skip)

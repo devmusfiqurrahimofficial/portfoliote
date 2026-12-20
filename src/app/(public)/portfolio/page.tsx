@@ -90,7 +90,7 @@ async function PortfolioContent({ sp }: { sp: { category?: string } }) {
               {project.thumbnail ? (
                 <Image
                   src={project.thumbnail}
-                  alt={project.title}
+                  alt={project.thumbnailAlt || project.title}
                   fill
                   preload={idx === 0}
                   sizes="(max-width: 768px) 100vw, 33vw"

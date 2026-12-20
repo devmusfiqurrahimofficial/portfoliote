@@ -38,7 +38,7 @@ export function InsightCard({
         {post.coverImage ? (
           <Image
             src={post.coverImage}
-            alt={post.title}
+            alt={post.coverImageAlt || post.title}
             fill
             preload={preload}
             sizes={compact ? "(max-width: 768px) 100vw, 360px" : "(max-width: 768px) 100vw, 400px"}

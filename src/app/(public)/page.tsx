@@ -497,7 +497,7 @@ export default async function HomePage() {
                           <div className="relative h-40 w-full bg-zinc-100 dark:bg-zinc-800">
                             <Image
                               src={project.thumbnail}
-                              alt={isClone ? "" : project.title}
+                              alt={isClone ? "" : project.thumbnailAlt || project.title}
                               fill
                               sizes="320px"
                               className="object-cover"
