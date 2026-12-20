@@ -22,12 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function PackagesContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const sp = await searchParams;
+async function PackagesContent({ sp }: { sp: { category?: string } }) {
   const activeCategory = sp.category || "All";
   const [settings, allPackages] = await Promise.all([
     getCachedSiteSettings(),
@@ -203,14 +198,9 @@ async function PackagesContent({
 
 export default function WebDevelopmentPage(props: PageProps<"/web-development">) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
-          Loading packages...
-        </div>
-      }
-    >
-      <PackagesContent searchParams={props.searchParams} />
+    // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
+    <Suspense fallback={<PackagesContent sp={{}} />}>
+      {props.searchParams.then((sp) => <PackagesContent sp={sp} />)}
     </Suspense>
   );
 }

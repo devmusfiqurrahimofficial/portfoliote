@@ -1,7 +1,7 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCachedDiscoveryBundle, staticSlugParams } from "@/services/discovery.service";
 import { CheckCircle2 } from "lucide-react";
 import {
   getCachedHostingPlanBySlug,
@@ -158,10 +158,11 @@ async function HostingDetailContent({ params }: { params: Promise<{ slug: string
   );
 }
 
+export async function generateStaticParams() {
+  return staticSlugParams((await getCachedDiscoveryBundle()).hostingPlans);
+}
+
+// Rendered without a loading boundary: content, price, FAQ and JSON-LD prerender into the first HTML, and unknown slugs get a real 404.
 export default function HostingDetailPage(props: PageProps<"/hosting-plans/[slug]">) {
-  return (
-    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">Loading plan...</div>}>
-      <HostingDetailContent params={props.params} />
-    </Suspense>
-  );
+  return <HostingDetailContent params={props.params} />;
 }

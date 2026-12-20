@@ -31,12 +31,7 @@ const VALID_INQUIRY_TYPES: InquiryType[] = [
   "quote",
 ];
 
-async function ContactContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ inquiry?: string; ref?: string; title?: string }>;
-}) {
-  const sp = await searchParams;
+async function ContactContent({ sp }: { sp: { inquiry?: string; ref?: string; title?: string } }) {
   const settings = await getCachedSiteSettings();
 
   const rawType = sp.inquiry as InquiryType | undefined;
@@ -148,14 +143,9 @@ async function ContactContent({
 
 export default function ContactPage(props: PageProps<"/contact">) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
-          Loading contact page...
-        </div>
-      }
-    >
-      <ContactContent searchParams={props.searchParams} />
+    // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
+    <Suspense fallback={<ContactContent sp={{}} />}>
+      {props.searchParams.then((sp) => <ContactContent sp={sp} />)}
     </Suspense>
   );
 }

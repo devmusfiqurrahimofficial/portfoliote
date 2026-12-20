@@ -1,8 +1,8 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { getCachedDiscoveryBundle, staticSlugParams } from "@/services/discovery.service";
 import { CheckCircle2, ExternalLink } from "lucide-react";
 import {
   getCachedProjectBySlug,
@@ -221,16 +221,11 @@ async function ProjectDetailContent({
   );
 }
 
+export async function generateStaticParams() {
+  return staticSlugParams((await getCachedDiscoveryBundle()).projects);
+}
+
+// Rendered without a loading boundary: content, price, FAQ and JSON-LD prerender into the first HTML, and unknown slugs get a real 404.
 export default function ProjectDetailPage(props: PageProps<"/portfolio/[slug]">) {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">
-          Loading case study...
-        </div>
-      }
-    >
-      <ProjectDetailContent params={props.params} />
-    </Suspense>
-  );
+  return <ProjectDetailContent params={props.params} />;
 }

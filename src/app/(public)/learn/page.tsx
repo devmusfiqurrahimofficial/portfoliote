@@ -22,12 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function LearnContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ pricing?: string; type?: string }>;
-}) {
-  const sp = await searchParams;
+async function LearnContent({ sp }: { sp: { pricing?: string; type?: string } }) {
   const pricing = sp.pricing || "all";
   const courseType = sp.type || "all";
 
@@ -204,14 +199,9 @@ async function LearnContent({
 
 export default function LearnPage(props: PageProps<"/learn">) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
-          Loading learning center...
-        </div>
-      }
-    >
-      <LearnContent searchParams={props.searchParams} />
+    // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
+    <Suspense fallback={<LearnContent sp={{}} />}>
+      {props.searchParams.then((sp) => <LearnContent sp={sp} />)}
     </Suspense>
   );
 }

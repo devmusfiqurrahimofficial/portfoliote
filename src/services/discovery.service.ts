@@ -272,3 +272,8 @@ export async function generateLlmsFullText(): Promise<string> {
 
   return lines.join("\n");
 }
+
+/** generateStaticParams for a [slug] route. Cache Components needs at least one param; "_" just renders the 404 page. */
+export function staticSlugParams(items: { slug: string }[]) {
+  return items.length ? items.map(({ slug }) => ({ slug })) : [{ slug: "_" }];
+}

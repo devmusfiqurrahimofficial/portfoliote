@@ -20,12 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function PostsContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ tag?: string; category?: string; page?: string }>;
-}) {
-  const sp = await searchParams;
+async function PostsContent({ sp }: { sp: { tag?: string; category?: string; page?: string } }) {
   const tag = sp.tag || undefined;
   const category = sp.category || "All";
   const page = Math.max(1, Number(sp.page) || 1);
@@ -139,14 +134,9 @@ async function PostsContent({
 
 export default function PostsPage(props: PageProps<"/posts">) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
-          Loading insights...
-        </div>
-      }
-    >
-      <PostsContent searchParams={props.searchParams} />
+    // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
+    <Suspense fallback={<PostsContent sp={{}} />}>
+      {props.searchParams.then((sp) => <PostsContent sp={sp} />)}
     </Suspense>
   );
 }

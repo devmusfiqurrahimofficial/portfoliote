@@ -22,12 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function PortfolioContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const sp = await searchParams;
+async function PortfolioContent({ sp }: { sp: { category?: string } }) {
   const activeCategory = sp.category || "All";
   const [settings, allProjects] = await Promise.all([
     getCachedSiteSettings(),
@@ -201,14 +196,9 @@ async function PortfolioContent({
 
 export default function PortfolioPage(props: PageProps<"/portfolio">) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 text-sm text-slate-500">
-          Loading portfolio...
-        </div>
-      }
-    >
-      <PortfolioContent searchParams={props.searchParams} />
+    // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
+    <Suspense fallback={<PortfolioContent sp={{}} />}>
+      {props.searchParams.then((sp) => <PortfolioContent sp={sp} />)}
     </Suspense>
   );
 }

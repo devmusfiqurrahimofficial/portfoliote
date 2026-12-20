@@ -1,7 +1,7 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCachedDiscoveryBundle, staticSlugParams } from "@/services/discovery.service";
 import { CheckCircle2 } from "lucide-react";
 import {
   getCachedServiceBySlug,
@@ -181,16 +181,11 @@ async function ServiceDetailContent({
   );
 }
 
+export async function generateStaticParams() {
+  return staticSlugParams((await getCachedDiscoveryBundle()).services);
+}
+
+// Rendered without a loading boundary: content, price, FAQ and JSON-LD prerender into the first HTML, and unknown slugs get a real 404.
 export default function ServiceDetailPage(props: PageProps<"/services/[slug]">) {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">
-          Loading service details...
-        </div>
-      }
-    >
-      <ServiceDetailContent params={props.params} />
-    </Suspense>
-  );
+  return <ServiceDetailContent params={props.params} />;
 }

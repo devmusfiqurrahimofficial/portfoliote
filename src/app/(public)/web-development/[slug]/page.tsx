@@ -1,7 +1,7 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCachedDiscoveryBundle, staticSlugParams } from "@/services/discovery.service";
 import { CheckCircle2, Clock } from "lucide-react";
 import {
   getCachedPackageBySlug,
@@ -162,10 +162,11 @@ async function PackageDetailContent({
   );
 }
 
+export async function generateStaticParams() {
+  return staticSlugParams((await getCachedDiscoveryBundle()).packages);
+}
+
+// Rendered without a loading boundary: content, price, FAQ and JSON-LD prerender into the first HTML, and unknown slugs get a real 404.
 export default function PackageDetailPage(props: PageProps<"/web-development/[slug]">) {
-  return (
-    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 py-16 text-sm text-slate-500">Loading package...</div>}>
-      <PackageDetailContent params={props.params} />
-    </Suspense>
-  );
+  return <PackageDetailContent params={props.params} />;
 }
