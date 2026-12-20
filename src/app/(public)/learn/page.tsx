@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function LearnContent({ sp }: { sp: { pricing?: string; type?: string } }) {
+async function LearnContent({ sp, isFallback = false }: { sp: { pricing?: string; type?: string }; isFallback?: boolean }) {
   const pricing = sp.pricing || "all";
   const courseType = sp.type || "all";
 
@@ -52,10 +52,12 @@ async function LearnContent({ sp }: { sp: { pricing?: string; type?: string } })
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
-      {courses.map((course) => (
-        <JsonLd key={`ld-${course._id}`} data={buildCourseJsonLd(settings, course)} />
-      ))}
+      {/* The fallback copy is replaced by the streamed one; only one should carry JSON-LD. */}
+      {!isFallback && <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />}
+      {!isFallback &&
+        courses.map((course) => (
+          <JsonLd key={`ld-${course._id}`} data={buildCourseJsonLd(settings, course)} />
+        ))}
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="animate-fade-up max-w-3xl">
@@ -200,7 +202,7 @@ async function LearnContent({ sp }: { sp: { pricing?: string; type?: string } })
 export default function LearnPage(props: PageProps<"/learn">) {
   return (
     // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
-    <Suspense fallback={<LearnContent sp={{}} />}>
+    <Suspense fallback={<LearnContent sp={{}} isFallback />}>
       {props.searchParams.then((sp) => <LearnContent sp={sp} />)}
     </Suspense>
   );

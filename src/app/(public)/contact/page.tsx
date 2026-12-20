@@ -31,7 +31,7 @@ const VALID_INQUIRY_TYPES: InquiryType[] = [
   "quote",
 ];
 
-async function ContactContent({ sp }: { sp: { inquiry?: string; ref?: string; title?: string } }) {
+async function ContactContent({ sp, isFallback = false }: { sp: { inquiry?: string; ref?: string; title?: string }; isFallback?: boolean }) {
   const settings = await getCachedSiteSettings();
 
   const rawType = sp.inquiry as InquiryType | undefined;
@@ -47,7 +47,8 @@ async function ContactContent({ sp }: { sp: { inquiry?: string; ref?: string; ti
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
+      {/* The fallback copy is replaced by the streamed one; only one should carry JSON-LD. */}
+      {!isFallback && <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />}
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="animate-fade-up max-w-3xl">
@@ -144,7 +145,7 @@ async function ContactContent({ sp }: { sp: { inquiry?: string; ref?: string; ti
 export default function ContactPage(props: PageProps<"/contact">) {
   return (
     // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
-    <Suspense fallback={<ContactContent sp={{}} />}>
+    <Suspense fallback={<ContactContent sp={{}} isFallback />}>
       {props.searchParams.then((sp) => <ContactContent sp={sp} />)}
     </Suspense>
   );

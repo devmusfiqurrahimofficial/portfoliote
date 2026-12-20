@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function PortfolioContent({ sp }: { sp: { category?: string } }) {
+async function PortfolioContent({ sp, isFallback = false }: { sp: { category?: string }; isFallback?: boolean }) {
   const activeCategory = sp.category || "All";
   const [settings, allProjects] = await Promise.all([
     getCachedSiteSettings(),
@@ -42,7 +42,8 @@ async function PortfolioContent({ sp }: { sp: { category?: string } }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
+      {/* The fallback copy is replaced by the streamed one; only one should carry JSON-LD. */}
+      {!isFallback && <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />}
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="animate-fade-up max-w-3xl">
@@ -197,7 +198,7 @@ async function PortfolioContent({ sp }: { sp: { category?: string } }) {
 export default function PortfolioPage(props: PageProps<"/portfolio">) {
   return (
     // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
-    <Suspense fallback={<PortfolioContent sp={{}} />}>
+    <Suspense fallback={<PortfolioContent sp={{}} isFallback />}>
       {props.searchParams.then((sp) => <PortfolioContent sp={sp} />)}
     </Suspense>
   );

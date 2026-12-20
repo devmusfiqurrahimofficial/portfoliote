@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function PostsContent({ sp }: { sp: { tag?: string; category?: string; page?: string } }) {
+async function PostsContent({ sp, isFallback = false }: { sp: { tag?: string; category?: string; page?: string }; isFallback?: boolean }) {
   const tag = sp.tag || undefined;
   const category = sp.category || "All";
   const page = Math.max(1, Number(sp.page) || 1);
@@ -45,7 +45,8 @@ async function PostsContent({ sp }: { sp: { tag?: string; category?: string; pag
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />
+      {/* The fallback copy is replaced by the streamed one; only one should carry JSON-LD. */}
+      {!isFallback && <JsonLd data={buildBreadcrumbJsonLd(settings, breadcrumbs)} />}
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="animate-fade-up max-w-3xl">
@@ -154,7 +155,7 @@ async function PostsContent({ sp }: { sp: { tag?: string; category?: string; pag
 export default function PostsPage(props: PageProps<"/posts">) {
   return (
     // Fallback is the unfiltered list from cache, so the first HTML carries real content, not a loading message.
-    <Suspense fallback={<PostsContent sp={{}} />}>
+    <Suspense fallback={<PostsContent sp={{}} isFallback />}>
       {props.searchParams.then((sp) => <PostsContent sp={sp} />)}
     </Suspense>
   );
