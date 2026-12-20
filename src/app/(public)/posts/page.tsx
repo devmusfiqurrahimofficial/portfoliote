@@ -128,6 +128,25 @@ async function PostsContent({ sp }: { sp: { tag?: string; category?: string; pag
           })}
         </div>
       )}
+
+      {/* Paginated and tag views canonicalise to /posts, so this list is what links every article from an indexable page. */}
+      <section aria-labelledby="all-articles" className="mt-16 border-t border-zinc-200 pt-10 dark:border-zinc-800">
+        <h2 id="all-articles" className="text-xl font-bold text-zinc-900 dark:text-white">
+          All articles
+        </h2>
+        <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {allPostsForCategories.items.map((post) => (
+            <li key={post._id}>
+              <Link
+                href={`/posts/${post.slug}`}
+                className="text-zinc-700 underline-offset-4 hover:text-indigo-600 hover:underline dark:text-zinc-300 dark:hover:text-indigo-400"
+              >
+                {post.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
