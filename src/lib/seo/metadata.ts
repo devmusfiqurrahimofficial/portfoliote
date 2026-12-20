@@ -24,6 +24,25 @@ function resolveAbsoluteUrl(baseUrl: string, value: string): string {
   return `${baseUrl}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
+const MAX_TITLE = 60;
+const MAX_DESCRIPTION = 155;
+
+/** "Title | Brand", or just the title when the suffix would push it past 60 chars (Google truncates there). */
+export function fitTitle(title: string, brandName: string): string {
+  if (title.includes(brandName)) return title;
+  const withBrand = `${title} | ${brandName}`;
+  return withBrand.length <= MAX_TITLE ? withBrand : title;
+}
+
+/** Cut at the last word boundary so the snippet ends on a whole word with an ellipsis, at most 155 chars. */
+export function clampDescription(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= MAX_DESCRIPTION) return clean;
+  const cut = clean.slice(0, MAX_DESCRIPTION - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\-—]+$/, "")}…`;
+}
+
 /** Canonical URL for a page: the CMS override if set, else baseUrl + path. Shared with sitemap.ts so both always agree. */
 export function resolveCanonicalUrl(baseUrl: string, path: string, seo?: Partial<SeoMetaData>): string {
   const base = normalizeBaseUrl(baseUrl);
@@ -51,15 +70,14 @@ export function buildMetadata({
   const brandName = settings.geoSeo.brandName || settings.brandName;
 
   const resolvedTitle = seo?.metaTitle?.trim() || title;
-  const fullTitle = resolvedTitle.includes(brandName)
-    ? resolvedTitle
-    : `${resolvedTitle} | ${brandName}`;
+  const fullTitle = fitTitle(resolvedTitle, brandName);
 
-  const resolvedDescription =
+  const resolvedDescription = clampDescription(
     seo?.metaDescription?.trim() ||
     description?.trim() ||
     settings.geoSeo.description ||
-    settings.tagline;
+    settings.tagline
+  );
 
   const canonical = resolveCanonicalUrl(baseUrl, path, seo);
 

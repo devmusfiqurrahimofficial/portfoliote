@@ -60,7 +60,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedSiteSettings();
   return buildMetadata({
     settings,
-    title: `${settings.brandName} — ${settings.heroTitle} ${settings.heroHighlight}`,
+    // Brand + core role keeps it under 60 chars ("Musfiqur Rahim — MERN & Next.js Developer"); the hero highlight lives in the description.
+    title: `${settings.brandName} — ${settings.heroTitle.replace(/\s+for$/i, "")}`,
     description: settings.geoSeo.description || settings.heroSubtitle,
     path: "/",
   });

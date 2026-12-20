@@ -22,8 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
     ]
       .filter(Boolean)
       .join(" | "),
-    // The bio is ~600 chars; Google shows ~155, so use the short SEO description written for search snippets.
-    description: settings.geoSeo.description || settings.tagline,
+    // Distinct from the home description (both used geoSeo.description); buildMetadata clamps it to 155 chars.
+    description: `About ${settings.founderName || settings.brandName}${
+      settings.founderTitle ? `, ${settings.founderTitle}` : ""
+    }${settings.geoSeo.geoTarget.city ? ` in ${settings.geoSeo.geoTarget.city}` : ""}: background, tech stack, how projects run and the client work behind the portfolio.`,
     path: "/about",
   });
 }
