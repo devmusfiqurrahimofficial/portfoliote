@@ -110,6 +110,8 @@ export function buildMetadata({
       canonical,
       types: {
         "application/rss+xml": `${baseUrl}/rss.xml`,
+        // llms.txt convention: a plain-text site summary for AI crawlers.
+        "text/plain": `${baseUrl}/llms.txt`,
       },
     },
     robots: {

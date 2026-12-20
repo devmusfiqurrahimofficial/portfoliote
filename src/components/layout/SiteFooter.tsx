@@ -73,7 +73,12 @@ export function SiteFooter({ settings }: { settings: ISiteSettings }) {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-200/80 pt-8 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400 sm:flex-row sm:items-center">
-          <p>{settings.footerCopyright}</p>
+          <p>
+            {settings.footerCopyright}{" "}
+            <a href="/llms.txt" className="ml-2 font-medium hover:text-zinc-950 dark:hover:text-white">
+              llms.txt
+            </a>
+          </p>
           {socials.length > 0 && (
             <div className="flex flex-wrap items-center gap-4">
               {socials.map((s) => (
